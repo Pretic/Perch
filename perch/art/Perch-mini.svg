@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Perch">
+  <defs>
+    <linearGradient id="prs-bg" x1=".16" y1="0" x2=".78" y2=".94">
+      <stop stop-color="#11a89b"/><stop offset=".53" stop-color="#068986"/><stop offset="1" stop-color="#045e65"/>
+    </linearGradient>
+    <linearGradient id="prs-bib" x1=".51" y1=".1" x2=".5" y2="1">
+      <stop stop-color="#ff6936"/><stop offset=".58" stop-color="#ff8340"/><stop offset="1" stop-color="#ffc365"/>
+    </linearGradient>
+    <linearGradient id="prs-wing" x1=".15" y1=".8" x2=".66" y2="0">
+      <stop stop-color="#15c6b9"/><stop offset="1" stop-color="#90f8d6"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#prs-bg)" d="M66 1h124c43 0 65 22 65 65v124c0 43-22 65-65 65H66C23 255 1 233 1 190V66C1 23 23 1 66 1Z"/>
+  <g transform="translate(1 -2) scale(.974)">
+  <path fill="#f2fff6" d="M33 225C40 211 45 201 48 189L67 110C83 59 119 34 151 34 177 34 193 51 202 69L192 90C187 102 198 119 182 145 167 171 135 181 100 176 78 173 69 214 38 227 34 228 31 228 33 225Z"/>
+  <path fill="url(#prs-bib)" d="M81 160C126 150 193 147 192 107Q189 94 194 86L202 69C188 42 150 47 129 73Q117 88 99 95L113 122Z"/>
+  <path fill="#008079" d="M47 193L58 147Q78 90 144 100C138 146 85 163 47 193Z"/>
+  <path fill="url(#prs-wing)" d="M51 171C61 103 97 82 144 100 143 130 82 136 51 171Z"/>
+  <path fill="#ffce52" d="M199 66 230 77 192 92Z"/>
+  <circle cx="168" cy="72" r="12" fill="#003536"/>
+  </g>
+  <path d="M189 180H99a9 9 0 1 0 0 18h90Z" fill="#f2fff6"/>
+  <path d="M80 209h111a9 9 0 0 1 0 18H80Z" fill="#c6ffe5"/>
+</svg>

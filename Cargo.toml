@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["perch", "crates/*", "names-test"]
+default-members = ["perch"]
+exclude = ["installer", "parser-tests", "bigtests"]
+
+[workspace.package]
+authors = ["Pre by LINUX DO"]
+version = "1.0.1"
+edition = "2021"
+rust-version = "1.92"
+license-file = "LICENSE"
+
+[profile.release]
+strip = true
+opt-level = 3
+codegen-units = 8
+lto = "thin"
+
+# Keep the host compact. Query, parser, vector and compression crates stay at O3.
+[profile.release.package.perch-desktop]
+opt-level = 2
+codegen-units = 1
+strip = "symbols"

@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>安装 Perch</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+ font:14px/1.5 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+ color:#1a3540;background:white;user-select:none;--jade:#096659;--mute:#546b76;--margin:30px;--ease:cubic-bezier(.2,.76,.26,1)
+}
+body,h1,h2,p{margin:0}
+body{
+ min-height:100vh;height:100vh;display:flex;flex-direction:column;
+ background:radial-gradient(ellipse 86% 77% at 0 0,#d2f7ee,transparent 96%),
+   radial-gradient(ellipse 70% 57% at 100% 15%,#cbe5ff9c,transparent),
+   linear-gradient(165deg,#fff1e1,#f2faff 47%,#fff 59%);
+}
+button{appearance:none;cursor:pointer;background:none;color:inherit;border:0;padding:0;font:inherit;border-radius:6px}
+button:focus-visible,input:focus-visible{outline:2px solid #228179;outline-offset:3px}
+button:disabled{pointer-events:none;opacity:.44}
+svg.g{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.row,#identity,#win,#go,#browse,#shortcutRow,#note,#dest,footer{display:flex;align-items:center;gap:8px}
+header{flex:auto;display:flex;flex-direction:column;text-align:center}
+#identity{height:40px;padding:0 8px 0 15px;font-size:16px;letter-spacing:-.4px;font-weight:650;flex:none;gap:7px}
+#logo{width:22px;height:22px;border-radius:7px;box-shadow:0 3px 6px -3px #08706c59}
+#logo>svg{display:block;width:100%;height:100%}
+#tag{font-size:11px;font-weight:500;letter-spacing:.01em;color:#456666;margin-left:1px}
+#license{font-size:11px;color:var(--jade);font-weight:500;padding:4px;white-space:nowrap}
+#license:hover{text-decoration:underline;text-underline-offset:3px}
+#terms{border:0;border-radius:12px;padding:14px 16px;color:inherit;width:min(520px,94vw);max-height:91vh}
+#terms::backdrop{background:#132e4863}
+#terms h2{font-size:16px;letter-spacing:normal}
+#terms .row{justify-content:space-between}
+#termsClose{padding:4px 12px;color:var(--jade);font-size:13px;font-weight:600}
+#termsContent{font:13px/1.6 'Segoe UI',sans-serif;color:#304655;white-space:pre-wrap;overflow-wrap:anywhere;overflow-y:auto;user-select:text;max-height:calc(90vh - 80px);margin:9px 0 0}
+#termsContent:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+#win{gap:2px;margin-left:auto}
+#win button{width:32px;height:28px;display:grid;place-items:center;color:#345567}
+#win button:hover{background:#193e5312}
+#win #close:hover{color:#a63338;background:#ffe3df}
+.headline{padding:4px 16px 0;flex:none}
+h1,h2{font-size:25px;font-weight:650;color:#142f37;line-height:1.35;letter-spacing:.015em}
+.headline p,#desc{margin:5px 0 0;color:var(--mute);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+kbd{font:600 .93em 'Segoe UI',sans-serif;letter-spacing:.01em;color:var(--jade);padding:1px 5px;border:1px solid #b6dcd5;border-radius:5px;background:#ffffffaa;box-shadow:0 1px #49817126}
+#gallery{flex:1;min-height:0;position:relative;overflow:hidden;pointer-events:none;container-type:size;isolation:isolate}
+#gallery:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 68%,#fff9 88%,white 98%)}
+#fan{position:absolute;inset:0;margin:auto;width:min(97%,560px);width:min(97%,420cqh,560px);max-height:177px;max-height:min(31cqw,177px)}
+.pane{position:absolute;width:44%;aspect-ratio:5/3;left:28%;top:9%;background:white;border-radius:10px;overflow:hidden;
+ box-shadow:0 0 0 .8px #3e667123,0 5px 16px #12394926,0 2px 4px #1c506711;
+ transform:translateX(var(--x)) rotate(var(--r));transform-origin:50% 100%}
+.pane:after{content:"";position:absolute;inset:0;border:1px solid #ffffff80;border-radius:inherit}
+.pane>svg{display:block;width:100%;height:100%}
+.far{top:30%;background:#eeefef}
+.near{top:21%}
+#neon{--x:-40%;--r:-13deg}
+#sunset{--x:40%;--r:13deg}
+#cloud{--x:-20%;--r:-6.5deg}
+#night{--x:20%;--r:6.5deg}
+#mint{--x:0%;--r:0deg}
+[data-page=busy] #fan,[data-page=done] #fan{width:100%;width:min(100%,425cqh,600px)}
+[data-page=busy] .headline,[data-page=done] .headline{padding-top:clamp(6px,5vh,22px)}
+[data-page=busy] h2{font-size:28px}
+[data-page=busy] #gallery:after,[data-page=done] #gallery:after{background:linear-gradient(transparent 52%,white 87%)}
+main{background:white;flex:none;padding:9px var(--margin) 0}
+.label{font-weight:600;color:#243f49}
+#context,#restore{font-size:12px;color:var(--mute);margin-left:auto}
+#restore{color:var(--jade);font-weight:560}
+#restore:hover,#later:hover{text-decoration:underline;text-underline-offset:3px}
+#dest{gap:10px;min-width:0;height:43px;background:#f7fafb;border:1px solid #d5e3e6;border-radius:10px;margin:9px 0 14px;padding:5px 6px 5px 13px;color:#354f5f}
+#dest .g{color:#267f76;flex:none}
+#dest:focus-within{border-color:#79bdb4}
+#path{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:text}
+#browse{flex:none;white-space:nowrap;font-size:13px;font-weight:550;color:var(--jade);border:1px solid #cee2df;border-radius:7px;background:white;padding:4px 14px;box-shadow:0 1px 2px #07504408}
+#browse:hover{background:#e9f7f2;border-color:#7fc6b9}
+#shortcutRow{width:max-content;cursor:pointer;font-size:13px;color:#395562}
+#keepOptions{font-size:13px;color:var(--jade)}
+input{accent-color:#0e8074;width:16px;height:16px;cursor:pointer;margin:0}
+footer{justify-content:space-between;flex:none;padding:19px var(--margin) 22px;background:white}
+#note{font-size:12px;color:var(--mute);gap:6px}
+#note .g{color:#2a8679;flex:none;width:16px}
+#go{min-width:158px;min-height:42px;padding:9px 18px;border-radius:11px;color:white;font-weight:600;gap:12px;justify-content:center;
+ background:linear-gradient(113deg,#11786d,#068474 70%,#0a796a);box-shadow:inset 0 1px #ffffff35,0 5px 12px -5px #0b7c7066}
+#go:hover{background:#096758}
+#go:active{background:#08554a}
+#later{color:#456270;font-size:13px;min-height:32px;padding:0 9px}
+#later:hover{color:#165e58}
+[data-page=busy] footer{display:none}
+[data-page=busy] main{padding:13px 20px 17px}
+#busy .bar{height:5px;background:#e9f1f4;border-radius:5px;overflow:hidden}
+#fill{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;border-radius:5px;overflow:hidden;
+ background:linear-gradient(90deg,#abe3cf,#18beaa 22%,#29a1cf 64%,#9b84ea 87%,#ffae75)}
+#fill:after{content:"";display:block;height:100%;width:38%;background:linear-gradient(110deg,transparent,#ffffff8a,transparent);transform:translateX(-100%)}
+#busy .row{justify-content:space-between;color:#425e67;font-size:13px;margin-top:10px}
+#percent{font-variant-numeric:tabular-nums;color:var(--jade);font-weight:600}
+#done h2{display:flex;align-items:center;justify-content:center;gap:9px}
+#done .badge{width:30px;height:30px;display:grid;place-items:center;background:#0b8571;border-radius:50%;color:white}
+#done .g{width:21px;height:21px;stroke-width:2}
+[data-page=failure] header,[data-page=failure] #gallery{flex:0}
+[data-page=failure] main{flex:1;display:grid;align-items:center;background:transparent}
+#failure{text-align:center}
+#force{color:#a43427;border:1px solid #e3bfba;border-radius:10px;background:#fff9f7;min-height:38px;padding:7px 13px;font-weight:600}
+#force:hover{background:#fde9e5}
+body[data-blocked] #note,body[data-blocked] #go .g{display:none}
+body[data-blocked] footer{justify-content:center}
+body[data-blocked] footer .row{gap:14px}
+@media(max-height:300px){body[data-blocked] #warning{display:none}}
+#warning{width:45px;height:45px;stroke-width:1.4;color:#ae571b;margin-bottom:12px}
+#failure h2{font-size:21px}
+#message{max-height:30vh;overflow:auto;white-space:pre-line;user-select:text;color:#405764;margin-top:12px;overflow-wrap:anywhere;font-size:14px}
+[data-page=failure] #go .g{transform:rotate(180deg);order:-1}
+[data-page=busy] .welcome,[data-page=done] .welcome,[data-page=failure] .welcome{display:none}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ html:not(.quiet) button{transition:color .12s,transform .12s,background-color .12s}
+ html:not(.quiet) #go .g{transition:transform .16s var(--ease)}
+ html:not(.quiet) body:not([data-page=failure]) #go:hover .g{transform:translateX(3px)}
+ html:not(.quiet) #go:active,html:not(.quiet) #browse:active{box-shadow:inset 0 1px 4px #12363329}
+ html:not(.quiet) #fill{transition:transform .28s var(--ease)}
+ html:not(.quiet) #fill.flow:after{animation:glide .85s ease-out .1s backwards}
+ html:not(.quiet) .headline,html:not(.quiet) #failure{animation:rise .31s var(--ease)}
+ html:not(.quiet) .pane{animation:unfold .56s var(--ease) backwards}
+ html:not(.quiet) .near{animation-delay:.05s}
+ html:not(.quiet) .far{animation-delay:.1s}
+ html:not(.quiet) [data-page=done] .pane{animation:none}
+ html:not(.quiet) #done .badge{animation:check .38s var(--ease)}
+ @keyframes glide{to{transform:translateX(270%)}}
+ @keyframes rise{from{opacity:0;transform:translateY(5px)}}
+ @keyframes check{from{opacity:.2;transform:scale(.76)}}
+ @keyframes unfold{from{opacity:0;transform:translateY(13px) scale(.95)}}
+ @keyframes spread{from{transform:translateX(calc(var(--x)*.55)) rotate(calc(var(--r)*.45)) translateY(9px)}}
+}
+@media(max-height:400px){
+ #identity{height:35px}.headline{padding-top:0}h1,h2,[data-page=busy] h2{font-size:23px}
+ #dest{margin:6px 0 10px}footer{padding-block:13px 15px}
+}
+@media(max-height:355px){
+ #identity{height:34px}h1,h2,[data-page=busy] h2{font-size:21px}.headline p,#desc{margin-top:2px}
+ #dest{margin:5px 0 8px;height:40px;padding-block:4px}#shortcutRow{font-size:12px}
+ #go{min-height:36px;padding-block:7px}footer{padding-block:10px}
+ #message{margin-top:6px;max-height:28vh;font-size:13px}#warning{width:33px;height:33px;margin-bottom:6px}
+}
+@media(max-width:475px){
+ :root{--margin:20px}#go{min-width:126px;padding-inline:14px}#identity{padding-left:12px}
+ #context,#note{font-size:11px}
+}
+@media(max-width:390px),(max-height:280px){
+ :root{--margin:14px}#go{min-width:100px;gap:6px;padding-inline:10px}#note .g,#dest .g{display:none}
+ #tag{font-size:10.5px}#later{padding:0 5px}
+ [data-page=busy] main{padding:9px 14px 12px}
+}
+@media(max-height:310px){
+ .welcome p{display:none}#identity{height:32px}.welcome h1{font-size:18px}
+ #dest{margin-bottom:4px;height:37px}main{padding-top:6px}#warning{display:none}
+}
+@media(max-height:269px){
+ .welcome{display:none}footer{padding-block:7px 9px}
+}
+@media(forced-colors:active){
+ #go,#dest,#browse,#done .badge{border:1px solid ButtonText}
+ #fill{forced-color-adjust:none;background:Highlight}
+ #busy .bar{border:1px solid ButtonText}
+ #gallery{visibility:hidden}
+}
+/* The tour occupies one illustration area, independent of the native status strip. */
+header{position:relative;--top:40px;min-height:0}
+#identity{position:relative;z-index:2;height:var(--top)}
+#tour{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.frame{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+ padding-top:calc(var(--top) + clamp(3px,2.3vh,10px));visibility:hidden;opacity:0;
+ background:linear-gradient(transparent 49%,white 98%),
+  radial-gradient(110% 100% at 9% 31%,var(--wash),transparent 86%),var(--air)}
+.frame.visible{visibility:visible;opacity:1}
+.frame h2{color:var(--ink);font-weight:650;line-height:1.28;letter-spacing:.1em;margin-right:-.1em}
+.frame p{color:#425768;font-size:13px;line-height:1.45;margin-top:4px}
+.frame .art{flex:1;min-height:0;width:100%;max-width:560px;display:block;font-size:13px;line-height:1.3}
+.frame text{font-family:inherit}
+#brandScene{--wash:#d0f7ec;--air:#dfedff;--ink:#143e40;justify-content:center;padding-bottom:2vh}
+#brandScene h2{font-size:30px;letter-spacing:-.025em;margin:6px 0 0}
+#brandScene .art{flex:none;height:min(40vh,166px)}
+#dawn{--wash:#d6f6e9;--air:#fff4dc;--ink:#11665d}
+#moon{--wash:#e4e4fc;--air:#d8f0fe;--ink:#263962}
+#pulse{--wash:#f9e0f6;--air:#e6e1ff;--ink:#6134a5}
+#sky{--wash:#dfedff;--air:#e1f7ff;--ink:#275c98}
+#cycle{--wash:#ffe2cf;--air:#e8e0ff;--ink:#793b6d}
+#tourNav{position:relative;box-shadow:0 -2px white;background:white;display:flex;align-items:center;justify-content:center;gap:1px;flex:none;height:25px}
+#tourNav button{display:grid;place-items:center;position:relative;height:24px;width:24px;color:#40766f}
+#tourNav button:focus-visible{outline-offset:0}
+#tourNav button[data-index]:before{content:"";height:6px;width:6px;border-radius:8px;background:#b1c9cc}
+#tourNav button[aria-current=true]:before{width:16px;background:#168275}
+#tourNav button:hover{background:#e9f5f2}
+#tourNav #tourToggle{width:24px;margin-left:4px}
+#tourToggle svg{width:15px;height:15px;fill:currentColor}
+#tourToggle[aria-pressed=true] .pause,#tourToggle[aria-pressed=false] .play{display:none}
+[data-page=busy]:not([data-slide="6"]) :is(#gallery,#intro){opacity:0}
+[data-page=busy] .headline{padding-top:clamp(1px,2.5vh,12px)}
+[data-page=busy] #gallery:after{background:linear-gradient(transparent 55%,white 96%)}
+@media(max-height:400px){header{--top:35px}}
+@media(max-height:355px){
+ header{--top:34px}.frame p{font-size:12px;margin-top:2px}
+ #brandScene h2{font-size:25px;margin-top:0}#brandScene .art{height:36vh}
+ #tourNav{height:24px}
+}
+@media(max-height:310px){
+ header{--top:32px}.frame{padding-top:var(--top)}.frame p{font-size:11px;margin-top:1px}
+ #brandScene h2{font-size:22px}#brandScene .art{height:33vh}
+ [data-page=busy] main{padding-block:7px 10px}
+ #busy .row{margin-top:6px}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ html:not(.quiet) [data-page=busy] :is(#gallery,#intro){transition:opacity .2s}
+ html:not(.quiet) .frame{transition:opacity .2s,visibility 0s .21s}
+ html:not(.quiet) .frame.visible{transition:opacity .24s}
+ html:not(.quiet) .visible :is(h2,p){animation:rise .37s var(--ease)}
+ html:not(.quiet) .visible .art{animation:floatIn .48s var(--ease)}
+ html:not(.quiet) .visible .lift{animation:appear .48s var(--ease) .12s backwards}
+ html:not(.quiet) .visible .detail{animation:rise .36s var(--ease) .34s backwards}
+ html:not(.quiet) .visible .halo{transform-origin:260px 84px;animation:ripple 1.5s ease-out .15s backwards}
+ html:not(.quiet) .visible .orbit{transform-origin:260px 84px;animation:orbit 1.7s var(--ease)}
+ html:not(.quiet) .visible .sparkle{animation:shine 1.25s var(--ease) .15s backwards}
+ html:not(.quiet) .visible .sweep{animation:sweep 1.65s var(--ease) .36s backwards}
+ html:not(.quiet) [data-page=busy][data-slide="6"] .pane{animation-name:spread}
+ html:not(.quiet) [data-page=busy]:not([data-slide="6"]) .pane{animation:none}
+ #tour[data-paused] .visible *{animation:none!important}
+ @keyframes floatIn{from{opacity:.2;transform:translateY(7px)}}
+ @keyframes appear{from{opacity:0;transform:translateY(9px)}}
+ @keyframes orbit{from{opacity:.35;transform:scale(.86) rotate(-7deg)}}
+ @keyframes ripple{from{opacity:.9;transform:scale(.65)}to{opacity:0;transform:scale(1.12)}}
+ @keyframes shine{0%{opacity:0;transform:translateY(7px)}65%{opacity:1}}
+ @keyframes sweep{from{transform:translateX(-275px)}}
+}
+</style>
+</head>
+<body data-page="options">
+<header id="banner">
+ <div id="identity">
+  <div id="logo"><!--ART--></div>
+  <span>Perch</span><span id="tag">v1.0.1</span>
+  <button id="license" aria-haspopup="dialog" aria-controls="terms" disabled>许可协议 · MITNC</button>
+  <div id="win">
+   <button id="min" aria-label="最小化"><svg class="g" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+   <button id="close" aria-label="关闭"><svg class="g" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+ </div>
+ <div class="headline welcome"><h1>欢迎使用 Perch</h1><p>双击 <kbd>Ctrl</kbd>，搜索应用和本地文件</p></div>
+ <div class="headline" id="intro" hidden><h2>五种主题，随心切换</h2><p>在「设置 · 外观」里选择喜欢的配色</p></div>
+ <section id="done" class="headline" hidden aria-live="polite">
+  <h2><span class="badge"><svg class="g" viewBox="0 0 24 24"><path d="m5 12 5 5 10-11"/></svg></span><span id="success">Perch 已安装</span></h2>
+  <p id="desc">双击 Ctrl 搜索应用和文件，在资料目录开启全文检索。</p>
+ </section>
+ <div id="gallery" aria-hidden="true">
+  <div id="fan">
+   <!-- Window illustrations are inline so setup never reads a URL or a user document. -->
+   <div class="pane far" id="neon">
+    <svg viewBox="0 0 240 144" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="violet" x2="0" y2="1"><stop stop-color="#b494fd"/><stop offset=".58" stop-color="#ffa6ce"/><stop offset="1" stop-color="#a682eb"/></linearGradient>
+      <path id="spark" d="M0-6Q0-.5 4 0Q0 .5 0 6Q0 .5-4 0Q0-.5 0-6" fill="white"/>
+      <g id="dots" fill="currentColor"><circle cx="11" cy="9" r="1.75"/><circle cx="17" cy="9" r="1.75"/><circle cx="23" cy="9" r="1.75"/></g>
+      <path id="chrome" fill="#fff" fill-opacity=".24" d="M0 0h240v17H0Z"/>
+      <path id="birds" d="M0 6q5 0 8 4 2-5 7-6M21 1q4 0 6 3 1-4 5-5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+     </defs>
+     <rect width="240" height="144" fill="url(#violet)"/>
+     <use href="#spark" x="18" y="40"/><use href="#spark" x="39" y="31"/><path d="m6 57 22-22m-9 27 11-11" fill="none" stroke="#fff" opacity=".7"/>
+     <path fill="#9671db" stroke="#f3fff9" stroke-width="1.5" d="M-4 81 21 60l18 15 36-31 181 83v31H-4Z"/>
+     <path fill="#714ab5" stroke="#b6ffe7" d="M-6 78 9 72l36 18 27-33 177 42v49H-6Z"/>
+     <path d="M0 98h240M0 107h240M0 118h240M0 132h240M50 98l-35 44M34 98l-40 41M18 98l-30 20" stroke="#fff" stroke-width=".8" opacity=".68"/>
+     <use href="#chrome"/><use href="#dots" color="#7354ad"/>
+    </svg>
+   </div>
+   <div class="pane far" id="sunset">
+    <svg viewBox="0 0 240 144" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="amber" x2=".4" y2="1"><stop stop-color="#ffd99c"/><stop offset=".52" stop-color="#ffc9af"/><stop offset="1" stop-color="#e6869c"/></linearGradient>
+      <linearGradient id="evening" x2="0" y2="1"><stop stop-color="#fffdf1"/><stop offset="1" stop-color="#ffecac"/></linearGradient>
+     </defs>
+     <rect width="240" height="144" fill="url(#amber)"/>
+     <circle cx="215" cy="57" r="29" fill="#fff5c7" opacity=".25"/><circle cx="215" cy="57" r="21" fill="#fff5c7" opacity=".54"/>
+     <circle cx="215" cy="57" r="14" fill="url(#evening)"/>
+     <path d="M0 110Q102 50 144 74T245 57v90H0" fill="#f59b93"/>
+     <path d="M0 139Q108 51 173 87T245 71v90H0" fill="#d57090"/>
+     <path d="M0 148Q108 77 174 103T245 88v70H0" fill="#975687"/>
+     <path d="M164 92Q207 118 245 76M170 105Q208 130 245 97" stroke="white" stroke-width=".7" fill="none" opacity=".8"/>
+     <use href="#chrome"/><use href="#dots" transform="translate(206)" color="#ad565b"/>
+    </svg>
+   </div>
+   <div class="pane near" id="night">
+    <svg viewBox="0 0 240 144" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="navy" x2="0" y2="1"><stop stop-color="#1d2b4e"/><stop offset=".67" stop-color="#386188"/><stop offset="1" stop-color="#4c9faa"/></linearGradient>
+      <linearGradient id="water"><stop stop-color="#30516b"/><stop offset=".3" stop-color="#699baa"/><stop offset="1" stop-color="#132744"/></linearGradient>
+     </defs>
+     <rect width="240" height="144" fill="url(#navy)"/>
+     <circle cx="25" cy="46" r="23" fill="#b8f7ee" opacity=".06"/><circle cx="25" cy="46" r="17" fill="#b8f7ee" opacity=".1"/>
+     <path d="M29 34a12 12 0 1 0 8 16q-14 0-8-16" fill="#e0fff6"/>
+     <use href="#spark" transform="translate(45 63) scale(.6)"/>
+     <path d="M8 59h.01M13 28h.01M47 37h.01M29 76h.01M36 22h.01M22 64h.01M48 21h.01" stroke="#e1fbff" stroke-width="1.75" stroke-linecap="round"/>
+     <path d="m0 79 14-10 20 9 27-14 33 27H0" fill="#276782"/>
+     <path d="M0 88q28-3 53-17l68 70H0" fill="#15425c"/>
+     <path d="M0 91h204v53H0" fill="url(#water)"/>
+     <path d="m0 72 15 12 21 11H0m0 25 71-20v44H0" fill="#112d48"/>
+     <path d="M24 98h7m-13 4h23m-16 5h15" stroke="#cfffff" opacity=".65" fill="none"/>
+     <use href="#chrome" opacity=".32"/><use href="#dots" color="#8faec5"/>
+    </svg>
+   </div>
+   <div class="pane near" id="cloud">
+    <svg viewBox="0 0 240 144" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="whiteSky" x2=".24" y2="1"><stop stop-color="#acd2ff"/><stop offset=".58" stop-color="#e1f8ff"/><stop offset="1" stop-color="#7eb3ff"/></linearGradient>
+     </defs>
+     <rect width="240" height="144" fill="url(#whiteSky)"/>
+     <use href="#birds" transform="translate(199 36) scale(.86)" color="#4473ac"/>
+     <path d="M136 82Q187 54 211 69T249 61v74H136Z" fill="#95c2f3"/>
+     <path d="M140 97Q182 93 216 73T249 65v96H140Z" fill="#74a8ee"/>
+     <path d="M134 93Q167 62 202 91T252 97v52H134Z" fill="#e3f6ff"/>
+     <path d="M120 155Q163 126 201 111T249 81v72H120" fill="#8dbdfb"/>
+     <path d="M153 128Q210 125 250 84" stroke="#fff" stroke-width="1.2" fill="none"/>
+     <use href="#chrome"/><use href="#dots" transform="translate(206)" color="#4c82bc"/>
+    </svg>
+   </div>
+   <div class="pane" id="mint">
+    <svg viewBox="0 0 240 144" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="morning" x2=".81" y2=".67"><stop stop-color="#9ee7d6"/><stop offset=".6" stop-color="#d6f6e9"/><stop offset="1" stop-color="#fff3d5"/></linearGradient>
+      <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffa660"/><stop offset="1" stop-color="#ffda98"/></linearGradient>
+      <linearGradient id="emerald" x2=".8" y2=".2"><stop stop-color="#118978"/><stop offset="1" stop-color="#4cc7a8"/></linearGradient>
+      <linearGradient id="deep" x2="1" y2=".35"><stop stop-color="#53c4a5"/><stop offset=".49" stop-color="#2a988b"/><stop offset="1" stop-color="#076470"/></linearGradient>
+     </defs>
+     <rect width="240" height="144" fill="url(#morning)"/>
+     <circle cx="181" cy="48" r="35" fill="#ffffff" opacity=".28"/><circle cx="181" cy="48" r="26" fill="#fffefa" opacity=".58"/>
+     <circle cx="181" cy="48" r="17" fill="url(#sun)"/>
+     <use href="#birds" transform="translate(28 42) scale(.77)" color="#338b81"/>
+     <use href="#birds" transform="translate(48 29) scale(.52)" color="#51a592"/>
+     <path d="M-4 60q38 2 86 29t80-2 86-43v102H-4Z" fill="#a4e0cb"/>
+     <path d="M-3 72q31 3 77 19t73 6q58-16 96-36v88H-3Z" fill="#73cdb8"/>
+     <path d="M-3 94q30-14 90 4t87 3 69-26v74H-3Z" fill="url(#emerald)"/>
+     <path d="M-3 119C55 76 111 148 245 84v64H-3Z" fill="url(#deep)"/>
+     <path d="M0 87c52-15 108 54 245-22M0 107c53-32 124 56 245-27M0 114q30-14 104 2t141-17" fill="none" stroke="white" opacity=".63" stroke-width=".76"/>
+     <use href="#chrome" opacity="1"/><use href="#dots" color="#31887d"/>
+     <g transform="translate(28 53)">
+      <rect x="0" y="3" width="184" height="32" rx="8" fill="#1a5e6d" opacity=".1"/>
+      <rect x="0" width="184" height="32" rx="8" fill="#fff" opacity=".96" stroke="#fff" stroke-width="1"/>
+      <g transform="translate(8 5) scale(.085)">
+       <use href="#pr-base" fill="url(#pr-tile)"/>
+       <use href="#pr-body" fill="url(#pr-plume)"/>
+       <path d="M91 88c24-4 40-46 73-32 22 6 30 26 19 48-8 23-22 34-47 42l-29 6q48-41 39-52t-55-12" fill="url(#pr-bib)"/>
+       <use href="#pr-fold" fill="url(#pr-wing)"/>
+       <circle cx="165" cy="66" r="8" fill="#073c40"/><path d="m190 62 17 7-19 9" fill="#ffd384"/>
+       <path d="M98 186h82m-93 20h94" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="11"/>
+      </g>
+      <text x="38" y="20" font-size="11" fill="#32645f">搜索应用、文件或设置</text>
+      <g transform="translate(161 14)" stroke="#167267" stroke-linecap="round" stroke-width="1.85" fill="none"><circle r="5"/><path d="m4 4 5 5"/></g>
+     </g>
+    </svg>
+   </div>
+  </div>
+ </div>
+ <div id="tour" aria-label="Perch 主题与功能" role="region" hidden>
+  <!-- All examples are drawn from fixed shapes and sample strings. No screenshots or network assets. -->
+  <div class="frame" id="brandScene">
+   <svg class="art" viewBox="0 0 520 168" aria-hidden="true">
+    <defs>
+     <linearGradient id="ribbon" x2=".87" y2=".12"><stop stop-color="#79bfb0" stop-opacity="0"/><stop offset=".24" stop-color="#79bfb0"/><stop offset=".77" stop-color="#849ae7"/><stop offset="1" stop-color="#849ae7" stop-opacity="0"/></linearGradient>
+     <linearGradient id="halo" x2=".84" y2=".25"><stop stop-color="#1cc09f"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#7fa8ff"/></linearGradient>
+     <radialGradient id="shade"><stop stop-color="#366276" stop-opacity=".15"/><stop offset="1" stop-color="#365476" stop-opacity="0"/></radialGradient>
+     <radialGradient id="glow"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+     <linearGradient id="edgeTone">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".115" stop-color="white"/><stop offset=".885" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+     </linearGradient>
+     <linearGradient id="softGround" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset=".65" stop-color="white"/><stop offset=".78" stop-color="white" stop-opacity=".17"/><stop offset=".93" stop-color="white" stop-opacity="0"/>
+     </linearGradient>
+     <mask id="ground" x="-20" y="0" width="560" height="200" maskUnits="userSpaceOnUse"><rect x="-20" width="560" height="200" visibility="visible" fill="url(#softGround)"/></mask>
+     <mask id="fringe" x="-20" y="0" width="560" height="200" maskUnits="userSpaceOnUse"><rect x="-20" width="560" height="200" visibility="visible" fill="url(#edgeTone)" mask="url(#ground)"/></mask>
+     <g id="glass"><rect width="292" height="141" rx="14" x="114" y="25" fill="#125477" opacity=".08"/>
+      <rect width="292" height="141" rx="14" x="114" y="22" fill="currentColor" stroke="#fff" stroke-opacity=".76"/></g>
+     <g id="lens" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><circle r="6"/><path d="m4 4 6 6"/></g>
+     <g id="paper"><path d="M0 0h11l6 6v16H0Z" fill="currentColor" opacity=".21"/><path d="M11 0v6h6" fill="currentColor" opacity=".56"/><rect y="7" x="-3" width="14" height="13" rx="2" fill="currentColor"/></g>
+     <g id="return" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 0v7H1m4 4L1 7l4-4"/></g>
+     <path id="twinkle" d="M0-8Q0-1 6 0Q0 1 0 8Q0 1-6 0Q0-1 0-8" fill="currentColor"/>
+    </defs>
+    <ellipse cx="260" cy="84" rx="167" ry="85" fill="url(#glow)"/>
+    <path d="M-2 130Q121 48 232 87T522 31M0 137Q119 62 241 93T522 38" stroke="url(#ribbon)" fill="none" opacity=".35"/>
+    <g class="orbit">
+     <ellipse cx="260" cy="83" rx="146" ry="43" transform="rotate(-11 260 83)" fill="none" stroke="#fff" stroke-width="1.4"/>
+     <ellipse cx="260" cy="83" rx="115" ry="62" transform="rotate(17 260 83)" fill="none" stroke="url(#halo)" stroke-width=".8" opacity=".65"/>
+     <circle cx="142" cy="132" r="3" fill="#5fcaba"/><circle cx="385" cy="37" r="3.6" fill="#97afe7"/>
+    </g>
+    <circle class="halo" cx="260" cy="84" r="72" fill="none" stroke="url(#halo)" stroke-width="1.4" opacity="0"/>
+    <g class="sparkle">
+     <use href="#twinkle" x="155" y="54" color="#2eae9a"/><use href="#twinkle" x="349" y="102" color="#ffae60"/>
+     <use href="#twinkle" x="100" y="98" color="#fff"/><use href="#twinkle" x="418" y="87" color="#fff"/>
+     <use href="#birds" transform="translate(334 26) scale(.85)" color="#617ea6"/>
+    </g>
+    <ellipse cx="260" cy="145" rx="75" ry="14" fill="url(#shade)"/>
+    <g class="lift"><use href="#brandMark" x="204" y="27" width="112" height="112"/></g>
+   </svg>
+   <h2>Perch</h2><p>双击 <kbd>Ctrl</kbd>，搜索应用和本地文件</p>
+  </div>
+  <div class="frame" id="dawn">
+   <h2>晨曦</h2><p>输入部分文件名，快速找到文档</p>
+   <svg class="art" viewBox="0 0 520 200" aria-hidden="true">
+    <defs>
+     <linearGradient id="dawnHill" x2=".1" y2="1"><stop stop-color="#45bfa2"/><stop offset="1" stop-color="#afebd7" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g mask="url(#fringe)">
+    <circle cx="413" cy="61" r="59" fill="#fffff9" opacity=".52"/>
+    <circle cx="413" cy="61" r="44" fill="#fffdf7" opacity=".84"/>
+    <circle cx="413" cy="61" r="31" fill="url(#sun)"/>
+    <path d="M-25 72Q49 55 126 105T346 88Q476 53 544 87v130H-25Z" fill="#b3e8d6"/>
+    <path d="M-25 103Q46 82 119 117T310 121Q432 119 544 72v108H-25Z" fill="url(#dawnHill)"/>
+    <path d="M-25 110Q17 83 133 133T390 116Q492 103 544 122v135H-25Z" fill="url(#dawnHill)"/>
+    <path d="M-25 126q45-32 110 0t183 1 276-24M-25 145Q30 100 132 148T350 145q131-60 194-21" stroke="white" stroke-opacity=".74" fill="none"/>
+    <use href="#birds" transform="translate(42 42) scale(1.3)" color="#358c7a"/>
+    <use href="#birds" transform="translate(77 29) scale(.54)" color="#66ac96"/>
+    </g>
+    <ellipse cx="260" cy="167" rx="175" ry="28" fill="url(#shade)"/>
+    <g class="lift">
+     <use href="#glass" color="#ffffff"/>
+     <use href="#lens" x="138" y="44" color="#246c60"/><text x="157" y="49" font-size="15" fill="#183b39">周报</text>
+     <rect x="334" y="33" width="58" height="25" rx="6" fill="#118375"/><text x="350" y="50" fill="white" font-weight="600">速搜</text>
+     <path d="M115 66h290" stroke="#dde9e4"/>
+     <g class="detail">
+      <rect x="122" y="74" width="276" height="38" rx="8" fill="#e5f5ee"/>
+      <path d="M123 84v18" stroke="#148671" stroke-width="3" stroke-linecap="round"/>
+      <use href="#paper" x="138" y="82" color="#377bc9"/><text x="137" y="99" font-weight="700" font-size="10" fill="white">W</text>
+      <text x="165" y="98" fill="#193c39">项目<tspan fill="#007867" font-weight="700">周报</tspan>.docx</text>
+      <use href="#return" x="368" y="87" color="#157764"/>
+      <use href="#paper" x="138" y="121" color="#2d8c64"/><text x="139" y="138" font-weight="700" font-size="10" fill="white">X</text>
+      <text x="165" y="138" fill="#304751">销售<tspan fill="#007867" font-weight="700">周报</tspan>.xlsx</text>
+     </g>
+    </g>
+   </svg>
+  </div>
+  <div class="frame" id="sky">
+   <h2>云白</h2><p>选中搜索结果，直接预览原文</p>
+   <svg class="art" viewBox="0 0 520 200" aria-hidden="true">
+    <defs>
+     <linearGradient id="blueHill" x2=".1" y2="1"><stop stop-color="#629de6"/><stop offset="1" stop-color="#a5d6ff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g mask="url(#fringe)">
+    <path d="M-25 47Q9 63 97 37t180 18q134 37 267-22v113H-25" fill="#fff" opacity=".72"/>
+    <path d="M-25 68Q52 43 124 86T308 110q156-31 236-65v95H-25" fill="#bddcfa"/>
+    <path d="M-25 97q64-35 135 0t162 14q189 13 272-28v70H-25" fill="#94c4f4"/>
+    <path d="M-25 84Q117 136 342 112t202-56v128H-25" fill="url(#blueHill)"/>
+    <path d="M-25 104Q73 90 119 136T359 130q94-55 185-27v69H-25" fill="#eef9ff"/>
+    <path d="M-25 130Q122 98 231 131t313-34v89H-25" fill="url(#blueHill)"/>
+    <path d="M-25 145Q90 104 167 139T307 146q144-57 237-26" stroke="white" stroke-width="1.2" fill="none"/>
+    <use href="#birds" transform="translate(30 64) scale(1.25)" color="#497aad"/>
+    <use href="#birds" transform="translate(442 44) scale(.84)" color="#528bc4"/>
+    </g>
+    <ellipse cx="260" cy="167" rx="170" ry="25" fill="url(#shade)"/>
+    <g class="lift">
+     <use href="#glass" color="#fff"/>
+     <path d="M242 22v140" stroke="#d1e5f8" stroke-width="1.4"/>
+     <use href="#lens" x="134" y="44" color="#4475a7"/><text x="150" y="49" font-size="14" fill="#2c577e">旅行</text>
+     <rect x="121" y="65" width="114" height="35" rx="6" fill="#deeffe"/>
+     <use href="#paper" x="131" y="72" color="#357cd6"/><text x="130" y="89" font-size="10" font-weight="700" fill="white">W</text>
+     <text x="153" y="88" fill="#1e4e86" textLength="76" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="600">旅行计划.docx</text>
+     <use href="#paper" x="131" y="112" color="#369365"/><text x="132" y="129" font-size="10" font-weight="700" fill="white">X</text>
+     <text x="153" y="128" fill="#385571" textLength="73" lengthAdjust="spacingAndGlyphs" font-size="12">旅行预算.xlsx</text>
+     <g class="detail">
+      <text x="257" y="48" font-size="12" fill="#50759d">原文预览</text>
+      <rect x="257" y="61" width="36" height="22" rx="4" fill="#ffefb6"/>
+      <text x="259" y="78" font-size="16" font-weight="650" fill="#1a3b57">旅行计划</text>
+      <rect x="258" y="94" width="130" height="53" rx="6" fill="url(#whiteSky)"/>
+      <circle cx="356" cy="111" r="8" fill="#fff8d2"/>
+      <path d="m258 128 28-20 23 20 21-13 27 16 31-13v23q0 6-6 6H264q-6 0-6-6Z" fill="#6eb6de"/>
+      <path d="M258 137q38-22 75-6t55-2v12q0 6-6 6H264q-6 0-6-6Z" fill="#3f82cb"/>
+     </g>
+    </g>
+   </svg>
+  </div>
+  <div class="frame" id="pulse">
+   <h2>星霓</h2><p>截图后，点击「文」提取文字</p>
+   <svg class="art" viewBox="0 0 520 200" aria-hidden="true">
+    <defs>
+     <linearGradient id="gridLight" x2="0" y2="1"><stop stop-color="#8156d9"/><stop offset="1" stop-color="#a89af9" stop-opacity="0"/></linearGradient>
+     <linearGradient id="canvas" x2="1" y2=".5"><stop stop-color="#9973ed"/><stop offset="1" stop-color="#7348c6"/></linearGradient>
+    </defs>
+    <g mask="url(#fringe)">
+    <circle cx="433" cy="70" r="49" fill="url(#violet)" opacity=".8"/>
+    <circle cx="433" cy="70" r="41" fill="#ffeedf" opacity=".77"/>
+    <path d="M-25 98 54 49l48 26 50-31 47 27 184 18 49-23 29 18 83-51v100H-25Z" fill="#bc99f5" stroke="white" stroke-width="1.4"/>
+    <path d="M-25 79 20 59l49 37 45-27 61 41h170l87-22 28 14 84-51v78H-25Z" fill="#956bd3" stroke="#f7f7ff" stroke-width="1.8"/>
+    <path d="M-25 116h569v78H-25Z" fill="url(#gridLight)"/>
+    <path d="M-20 116h560m-560 13h560m-560 16h560m-560 21h560M84 116l-107 44m162-44L-9 195m170-79L81 191m276-75 82 81m-20-81 128 65m-78-65 74 32" fill="none" stroke="white" stroke-opacity=".67"/>
+    <path d="M12 44 44 17M54 33l14-11m401 11 17-15" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+    <g class="sparkle"><use href="#twinkle" x="88" y="41" color="#a660d1"/><use href="#twinkle" x="403" y="30" color="#ae68cb"/><use href="#twinkle" x="500" y="52" color="#fff"/></g>
+    </g>
+    <ellipse cx="260" cy="167" rx="165" ry="26" fill="url(#shade)"/>
+    <g class="lift">
+     <rect x="110" y="33" width="300" height="128" rx="14" fill="white"/>
+     <rect x="120" y="43" width="280" height="78" rx="8" fill="url(#canvas)"/>
+     <text x="260" y="90" font-size="21" letter-spacing="4" text-anchor="middle" font-weight="600" fill="#fff">春日摄影展</text>
+     <path d="M192 72V62h12m112 0h12v10m0 19v10h-12m-112 0h-12V91" stroke="#e6fdfa" stroke-width="2" stroke-linecap="round" fill="none"/>
+     <g class="detail">
+      <rect x="156" y="132" width="15" height="14" rx="2" stroke="#68547e" stroke-width="1.7" fill="none"/>
+      <circle cx="201" cy="139" r="7.4" stroke="#68547e" stroke-width="1.7" fill="none"/>
+      <path d="m231 146 14-14m-10 0h10v10m70-6h12v12h-12zM310 142v-11h11" fill="none" stroke="#68547e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+      <rect x="261" y="127" width="31" height="26" rx="6" fill="#eaddff"/>
+      <text x="269" y="145" font-size="15" font-weight="700" fill="#7434ba">文</text>
+      <path d="m355 140 5 5 10-11" stroke="#0e9178" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+     </g>
+    </g>
+   </svg>
+  </div>
+  <div class="frame" id="moon">
+   <h2>月栖</h2><p>在快捷搜索里按回车，直接打开应用</p>
+   <svg class="art" viewBox="0 0 520 200" aria-hidden="true">
+    <defs>
+     <linearGradient id="lake" x2=".18" y2="1"><stop stop-color="#26456e"/><stop offset="1" stop-color="#86d7e0" stop-opacity="0"/></linearGradient>
+     <linearGradient id="midnight" x2=".9" y2=".2"><stop stop-color="#213653"/><stop offset="1" stop-color="#162439"/></linearGradient>
+    </defs>
+    <g mask="url(#fringe)">
+    <circle cx="73" cy="61" r="55" fill="#99b3e6" opacity=".22"/><circle cx="73" cy="61" r="40" fill="#7ea3dd" opacity=".22"/>
+    <path d="M81 38a24 24 0 1 0 14 32Q69 69 81 38" fill="#fffef0"/>
+    <path d="M-25 99 22 85l52 26 83-30 196 30 88-51 35 11 77-52v115H-25" fill="#a5bede"/>
+    <path d="M-25 84 66 119 150 94l143 25 112-47 36 5 103-42v98H-25" fill="#607da9"/>
+    <path d="M-25 111 45 119h369l92-56 46 13v62H-25" fill="#324e76"/>
+    <path d="M-25 119h569v73H-25" fill="url(#lake)"/>
+    <path d="M51 129h45m-58 6h71m-43 6h25M403 124h63m-51 7h21" fill="none" stroke="#d9fff7" opacity=".78"/>
+    <g class="sparkle"><use href="#twinkle" x="441" y="29" color="#577bb0"/><use href="#twinkle" x="42" y="23" color="white"/><path d="M28 53h.1m67-29h.1m322 20h.1m34-24h.1" stroke-linecap="round" stroke-width="3" stroke="white"/></g>
+    </g>
+    <ellipse cx="260" cy="160" rx="183" ry="24" fill="url(#shade)"/>
+    <g class="lift">
+     <rect x="114" y="30" width="292" height="128" rx="15" fill="url(#midnight)" stroke="#53719a"/>
+     <use href="#brandMark" x="128" y="43" width="22" height="22"/>
+     <text x="160" y="60" font-size="16" fill="white">计算器</text>
+     <use href="#lens" x="381" y="53" color="#c2d6f9"/>
+     <g class="detail">
+      <rect x="121" y="77" width="278" height="43" rx="8" fill="#324b6a"/>
+      <rect x="135" y="86" width="21" height="24" rx="5" fill="#97dbef"/>
+      <path d="M140 92h11m-11 5h1m4 0h1m4 0h1m-11 5h1m4 0h1m4 0h1" stroke="#325372" stroke-width="2.6" stroke-linecap="round"/>
+      <text x="166" y="103" fill="#e9ffff" font-size="14" font-weight="600">计算器</text><text x="344" y="103" fill="#cedeeb" font-size="12">Ctrl + 1</text>
+      <text x="284" y="144" fill="#c6dae6" font-size="12">打开</text><rect x="318" y="129" width="68" height="20" rx="4" fill="#375069"/><text x="328" y="144" fill="#d8faf6" font-size="12">Enter</text>
+      <use href="#return" x="365" y="134" color="#baf8ee"/>
+     </g>
+    </g>
+   </svg>
+  </div>
+  <div class="frame" id="cycle">
+   <h2>流光</h2><p>从晨杏到月雾，配色随时间变化</p>
+   <svg class="art" viewBox="0 0 520 200" aria-hidden="true">
+    <defs>
+     <linearGradient id="dayline"><stop stop-color="#ffad70"/><stop offset=".25" stop-color="#75c6f9"/><stop offset=".5" stop-color="#49b39b"/><stop offset=".75" stop-color="#ec88ad"/><stop offset="1" stop-color="#967edd"/></linearGradient>
+     <linearGradient id="duskHill" x2="0" y2="1"><stop stop-color="#ef9fac"/><stop offset="1" stop-color="#bf84d5" stop-opacity="0"/></linearGradient>
+     <clipPath id="daytrack"><rect x="123" y="99" width="274" height="5" rx="2.5"/></clipPath>
+    </defs>
+    <g mask="url(#fringe)">
+    <circle cx="62" cy="68" r="46" fill="#fff1cd" opacity=".86"/><circle cx="62" cy="68" r="32" fill="url(#sun)"/>
+    <circle cx="452" cy="66" r="49" fill="#c89fe6" opacity=".3"/>
+    <path d="M458 42a24 24 0 1 0 16 32q-29-1-16-32" fill="#fffef3"/>
+    <path d="M-25 106Q28 71 112 79T271 122q105 51 273-56v91H-25" fill="url(#dayline)" opacity=".42"/>
+    <path d="M-25 78Q67 131 179 117T350 103q83-10 194 25v59H-25Z" fill="url(#duskHill)"/>
+    <path d="M-25 126Q63 87 152 131T307 142q148-82 237-42v140H-25Z" fill="url(#duskHill)"/>
+    <path d="M-25 125q85-33 144 2t238 0q82-38 187-21M-25 153Q50 113 121 141t205-4q178-49 218 5" fill="none" stroke="#fff" opacity=".73"/>
+    <g class="sparkle"><use href="#twinkle" x="486" y="41" color="#fff"/><use href="#twinkle" x="422" y="33" color="#a48cdb"/><use href="#birds" x="64" y="29" color="#ad766c"/></g>
+    </g>
+    <ellipse cx="260" cy="161" rx="176" ry="25" fill="url(#shade)"/>
+    <g class="lift">
+     <rect x="102" y="34" width="316" height="123" rx="14" fill="white" stroke="#fff" opacity=".94"/>
+     <circle cx="129" cy="59" r="8" stroke="#7e5186" stroke-width="1.6" fill="none"/><path d="M129 54v5l4 2" stroke="#7e5186" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+     <text x="146" y="64" font-size="14" fill="#543765" font-weight="600">跟随本机时间</text>
+     <g class="detail">
+      <path d="M123 101.5h274" stroke="#eee8f1" stroke-width="5" stroke-linecap="round"/>
+      <g clip-path="url(#daytrack)"><g class="sweep"><rect x="123" y="99" width="274" height="5" fill="url(#dayline)"/></g></g>
+      <g stroke="white" stroke-width="2">
+       <circle cx="140" cy="101" r="6" fill="#efa15a"/><circle cx="200" cy="101" r="6" fill="#72baf0"/><circle cx="260" cy="101" r="6" fill="#53b9a6"/>
+       <circle cx="320" cy="101" r="6" fill="#ea83a5"/><circle cx="380" cy="101" r="6" fill="#9282e4"/>
+      </g>
+      <g font-size="11" text-anchor="middle" fill="#65587e">
+       <text x="140" y="88">05:00</text><text x="200" y="88">09:00</text><text x="260" y="88">14:00</text><text x="320" y="88">17:00</text><text x="380" y="88">21:00</text>
+      </g>
+      <g font-size="13" font-weight="600" text-anchor="middle">
+       <text x="140" y="131" fill="#a65320">晨杏</text><text x="200" y="131" fill="#2677a6">晴空</text><text x="260" y="131" fill="#177266">松风</text><text x="320" y="131" fill="#b14269">晚霞</text><text x="380" y="131" fill="#6151ab">月雾</text>
+      </g>
+     </g>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+<div id="tourNav" role="group" aria-label="主题预览" hidden>
+ <button id="tourToggle" aria-label="暂停主题预览" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path class="play" d="M5 3 17 10 5 17Z"/><path class="pause" d="M5 3h3.5v14H5ZM12 3h3.5v14H12Z"/></svg>
+ </button>
+</div>
+<main aria-live="polite">
+<section id="options">
+ <div class="row"><span class="label">安装位置</span><span id="context">仅为当前用户安装</span><button id="restore" hidden>恢复原位置</button></div>
+ <div id="dest"><svg class="g" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></svg><span id="path" dir="ltr"></span><button id="browse" title="选择一个本地文件夹，将自动添加 Perch 子目录" aria-label="更改安装位置">更改</button></div>
+ <label id="shortcutRow"><input id="shortcut" type="checkbox" checked>创建桌面快捷方式</label>
+ <p id="keepOptions" hidden>保留索引、设置和快捷方式选项</p>
+</section>
+<section id="busy" hidden>
+ <div id="track" class="bar" role="progressbar" aria-label="安装阶段进度" aria-valuemin="0" aria-valuemax="100"><span id="fill"></span></div>
+ <div class="row"><p id="stage">准备安装文件…</p><span id="percent" title="按安装阶段估算"></span></div>
+</section>
+<section id="failure" hidden>
+ <svg class="g" id="warning" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6.5v7m0 4v-1"/></svg>
+ <h2 id="problem">暂时无法继续</h2><p id="message"></p>
+</section>
+</main>
+<footer>
+<div id="note"><svg class="g" viewBox="0 0 24 24"><path d="M12 3 4 6v5q0 6 8 10 8-4 8-10V6Z"/><path d="m9 12 2 2 4-4"/></svg><span id="noteText">文件与索引留在本机</span></div>
+<div class="row"><button id="force" hidden>强制关闭</button><button id="later" hidden>稍后</button><button id="go" disabled><span id="action">立即安装</span><svg class="g" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</footer>
+<dialog id="terms" aria-labelledby="termsTitle">
+ <div class="row"><h2 id="termsTitle">Perch 许可协议</h2><button id="termsClose" autofocus>关闭</button></div>
+ <p style="margin:4px 0 8px;font-size:12px;color:#446460">作者　Pre by LINUX DO</p>
+ <pre id="termsContent" tabindex="0"></pre>
+</dialog>
+<script>
+const $=s=>document.getElementById(s),bridge=window.chrome?.webview;
+let current='options', base='立即安装',ready=false;
+function send(op,extra={}){bridge?.postMessage({op,...extra})}
+function show(page){
+ if(current!==page&&!document.hidden)document.documentElement.classList.remove('quiet');
+ current=page;document.body.dataset.page=page;
+ if(page!=='failure'){delete document.body.dataset.blocked;$('force').hidden=true}
+ $('intro').hidden=page!=='busy';
+ $('license').hidden=page!=='options';
+ slide=0;paused=false;updateTour();
+ if(page==='busy'){
+  $('stage').textContent='准备安装文件…';$('percent').textContent='';
+  $('fill').classList.remove('flow');$('fill').style.transform='scaleX(0)';
+  $('track').removeAttribute('aria-valuenow');
+ }
+ for(const p of ['options','busy','failure','done'])$(p).hidden=p!==page;
+ $('close').disabled=$('go').disabled=page==='busy';
+ $('go').hidden=page==='busy';$('later').hidden=page!=='done';
+ $('action').textContent=page==='options'?base:page==='done'?'打开 Perch':'返回';
+ $('noteText').textContent=page==='busy'?'正在处理，请稍候':'文件与索引留在本机';
+}
+function locationText(path,changed=false,repair=false,upgrade=false){
+ $('path').textContent=$('path').title=path;
+ $('browse').hidden=repair||upgrade;
+ $('restore').hidden=!changed||repair||upgrade;
+ $('context').hidden=changed;
+ $('context').textContent=upgrade?'升级时保留原位置':repair?'修复时保留原位置':'仅为当前用户安装';
+}
+const originalWelcome=document.querySelector('.welcome p').textContent;
+function receive(m){
+ if(m.type==='init'){
+  const upgrade=!!m.upgradeFrom;
+  $('termsContent').textContent=m.license||'';
+  $('license').disabled=!m.license;
+  ready=true;locationText(m.path,false,!!m.repair,upgrade);
+  $('shortcutRow').hidden=!!m.repair||upgrade;
+  $('keepOptions').hidden=!upgrade;
+  $('shortcut').checked=true;
+  document.querySelector('.welcome h1').textContent=upgrade?'升级 Perch':m.repair?'修复 Perch':'欢迎使用 Perch';
+  if(upgrade||m.repair)document.querySelector('.welcome p').textContent=(upgrade?m.upgradeFrom+' → '+m.version+' · ':'')+(m.running?'将先请求 Perch 保存并退出':'运行中的 Perch 将先保存并退出');
+  else document.querySelector('.welcome p').textContent=originalWelcome;
+  $('success').textContent=upgrade?'升级完成':m.repair?'修复完成':'Perch 已安装';
+  base=upgrade?(m.running?'关闭并升级':'立即升级'):m.repair?(m.running?'关闭并修复':'修复安装'):'立即安装';show('options')
+ }else if(m.type==='destination'){
+  locationText(m.path,!!m.changed);
+ }else if(m.type==='stage'){
+  if(current!=='busy')show('busy');$('stage').textContent=m.text;
+  // Only Win32 stage notifications advance the bar. Never invent ticks between them.
+  if(!Number.isFinite(m.value))return;
+  const value=Math.max(0,Math.min(100,m.value));
+  $('fill').style.transform='scaleX('+(value/100)+')';
+  $('fill').classList.toggle('flow',value>=48&&value<92);
+  $('track').setAttribute('aria-valuenow',value);
+  $('percent').textContent=value+'%'
+ }else if(m.type==='blocked'){
+  document.body.dataset.blocked='true';
+  $('problem').textContent='Perch 仍在运行';
+  $('message').textContent='请先处理便签或文件操作提示，再重试正常退出。\n强制关闭可能丢失未保存的内容或中断文件操作。';
+  show('failure');$('force').hidden=false;$('action').textContent='重试正常退出';$('go').focus()
+ }else if(m.type==='error'){
+  delete document.body.dataset.blocked;$('force').hidden=true;
+  $('problem').textContent='暂时无法继续';
+  $('message').textContent=m.text;show('failure')
+ }else if(m.type==='done'){
+  if(m.text)$('desc').textContent=m.text;
+  show('done');
+  if(m.reboot===true||m.text?.includes('请重启 Windows')){
+   $('success').textContent='需重启 Windows';
+   $('go').hidden=$('go').disabled=true;$('later').textContent='关闭'
+  }
+ }
+}
+$('license').onclick=()=>{
+ if(!ready||current!=='options'||$('terms').open)return;
+ $('terms').showModal();$('termsContent').scrollTop=0
+};
+$('termsClose').onclick=()=>$('terms').close();
+$('go').onclick=()=>{
+ if(!ready||current==='busy'||$('terms').open)return;
+ if(current==='done'){
+  if($('go').disabled||$('go').hidden)return;
+  $('go').disabled=true;return send('launch')
+ }
+ if(current==='failure'&&$('force').hidden)return show('options');
+ show('busy');send('install',{desktop:$('shortcut').checked})
+};
+$('force').onclick=()=>{
+ if(!ready||current!=='failure'||$('force').hidden)return;
+ show('busy');send('forceClose')
+};
+$('banner').onmousedown=e=>{if(e.button===0&&!e.target.closest('button'))send('drag')};
+$('browse').onclick=()=>send('changeDestination');
+$('restore').onclick=()=>send('resetDestination');
+$('min').onclick=()=>send('min');$('close').onclick=$('later').onclick=()=>send('close');
+document.onkeydown=e=>{
+ if($('terms').open)return;
+ if(e.key==='Escape'&&current!=='busy')send('close');
+ if(e.key==='Enter'&&document.activeElement===document.body)$('go').click()
+};
+// One event-driven timer for the tour. Never wait for a slide before showing a native result.
+$('logo').querySelector('svg')?.setAttribute('id','brandMark');
+const scenes=[...$('tour').querySelectorAll('.frame'),$('intro')];
+const motion=matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
+const slideDuration=2800;
+let slide=0, tourTimer=null, paused=false;
+const dots=scenes.map((scene,index)=>{
+ const b=document.createElement('button');
+ b.dataset.index=index;
+ b.title='查看'+scene.querySelector('h2').textContent;
+ b.setAttribute('aria-label',b.title);
+ b.onclick=()=>{paused=true;slide=index;updateTour()};
+ $('tourNav').insertBefore(b,$('tourToggle'));return b
+});
+function updateTour(){
+ clearTimeout(tourTimer);tourTimer=null;
+ const active=current==='busy', enabled=active&&motion.matches;
+ const frame=motion.matches?slide:scenes.length-1;
+ $('tour').hidden=$('tourNav').hidden=!enabled;
+ $('tour').toggleAttribute('data-paused',paused);
+ if(active)document.body.dataset.slide=frame;
+ else delete document.body.dataset.slide;
+ scenes.forEach((scene,i)=>{
+  const selected=active&&frame===i;
+  scene.setAttribute('aria-hidden',String(!selected));
+  scene.classList.toggle('visible',selected);
+  dots[i].setAttribute('aria-current',String(selected))
+ });
+ const toggle=$('tourToggle');
+ toggle.setAttribute('aria-pressed',String(paused));
+ toggle.title=paused?'继续播放主题预览':'暂停主题预览';
+ toggle.setAttribute('aria-label',toggle.title);
+ if(enabled&&!paused&&!document.hidden)tourTimer=setTimeout(()=>{
+  if(current!=='busy'||document.hidden||paused||!motion.matches)return;
+  document.documentElement.classList.remove('quiet');
+  slide=(slide+1)%scenes.length;updateTour()
+ },slideDuration)
+}
+$('tourToggle').onclick=()=>{paused=!paused;updateTour()};
+// Keyboard users can explore the tour at their own pace. No programmatic focus on timed changes.
+$('tourNav').addEventListener('focusin',e=>{
+ if(!$('tourNav').contains(e.relatedTarget)&&e.target.matches(':focus-visible')&&!paused){
+  paused=true;updateTour()
+ }
+});
+$('tourNav').onkeydown=e=>{
+ const i=dots.indexOf(e.target);
+ if(i<0||e.altKey||e.ctrlKey||e.metaKey)return;
+ const next={ArrowLeft:(i+dots.length-1)%dots.length,ArrowRight:(i+1)%dots.length,Home:0,End:dots.length-1}[e.key];
+ if(Number.isInteger(next)){e.preventDefault();dots[next].focus();dots[next].click()}
+};
+motion.addEventListener('change',updateTour);
+document.addEventListener('visibilitychange',()=>{
+ // Keep the current frame while minimized and avoid replaying its entrance on restore.
+ if(document.hidden){
+  document.documentElement.classList.add('quiet');
+  document.getAnimations().forEach(effect=>effect.cancel())
+ }
+ updateTour()
+});
+bridge?.addEventListener('message',e=>receive(e.data));send('ready')
+</script></body></html>

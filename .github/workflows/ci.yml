@@ -1,0 +1,108 @@
+name: Perch checks
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      collect:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+  RUSTUP_TOOLCHAIN: 1.92.0
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-24.04, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Prepare a physical temp path and pinned Rust
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/perch"
+          echo "TMPDIR=$(cd "$RUNNER_TEMP/perch" && pwd -P)" >> "$GITHUB_ENV"
+          rustup toolchain install 1.92.0 --profile minimal
+          rustc -Vv
+      - name: Check dependency boundaries
+        run: python3 scripts/check_boundaries.py
+      - name: Exercise palette scripts and local preference SQL
+        if: matrix.host == 'ubuntu-24.04'
+        run: |
+          python3 scripts/check_public.py --tracked
+          python3 scripts/check_rust_licenses.py
+          python3 -B installer/test_payload.py
+          node scripts/test_rank_ui.js
+          node scripts/test_direct_open.js
+          node scripts/test_rank_demo.js
+          python3 scripts/test_rank_sql.py
+          python3 scripts/test_recent.py
+          node scripts/test_offline.js
+          node scripts/test_trace_ui.js
+          node scripts/test_trial_pages.js
+          python3 scripts/test_local_release.py
+          python3 scripts/test_upgrade_profile.py
+          python3 scripts/test_preserve.py
+          python3 scripts/test_trace_sql.py
+      - name: Shared libraries and host tests
+        run: |
+          cargo test --locked --workspace
+          cargo check --locked --features qa-stdio
+          cargo check --locked --manifest-path parser-tests/Cargo.toml
+          cargo check --locked --manifest-path bigtests/Cargo.toml
+      - name: Native core commands
+        run: |
+          cargo build --locked --release -p perch-desktop
+          python3 scripts/cli_smoke.py target/release/Perch
+          python3 scripts/pack_core.py target/release/Perch "$RUNNER_TEMP/core"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: inputs.collect || github.event_name == 'workflow_dispatch'
+        with:
+          name: core-${{ matrix.host }}
+          path: ${{ runner.temp }}/core/*.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check native Windows build and test portable algorithms
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:Path += ";$env:USERPROFILE\.cargo\bin"
+          rustup toolchain install 1.92.0 --profile minimal
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $kit = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\rc.exe" | Sort-Object FullName | Select-Object -Last 1
+          if (!$kit) { throw 'Windows SDK missing' }
+          $env:Path = "$($kit.DirectoryName);$env:Path"
+          cargo test --workspace --locked --exclude perch-desktop
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo check --locked -p perch-desktop --all-targets
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo test --locked -p perch-desktop --lib updates::
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+  packaging:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: |
+          rustup toolchain install 1.92.0 --profile minimal
+          cargo test --locked --manifest-path installer/Cargo.toml
+

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Perch">
+  <defs>
+    <linearGradient id="pr-tile" x1=".16" y1="0" x2=".83" y2="1">
+      <stop stop-color="#80edff"/><stop offset=".36" stop-color="#269ede"/>
+      <stop offset=".71" stop-color="#207ac6"/><stop offset="1" stop-color="#195398"/>
+    </linearGradient>
+    <radialGradient id="pr-air" cx=".07" cy="0" r=".94">
+      <stop stop-color="#ffffff" stop-opacity=".45"/><stop offset=".8" stop-color="#8ef0ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pr-edge" x1=".25" y1="0" x2=".42" y2=".97">
+      <stop stop-color="#ffffff" stop-opacity=".82"/><stop offset=".25" stop-color="#aee4ff" stop-opacity=".13"/><stop offset="1" stop-color="#305fa3" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="pr-plume" x1=".68" y1=".04" x2=".27" y2=".93">
+      <stop stop-color="#ffffff"/><stop offset=".31" stop-color="#e1f2ff"/>
+      <stop offset=".55" stop-color="#fff8ed"/><stop offset=".76" stop-color="#fff4df"/><stop offset="1" stop-color="#82d8ff"/>
+    </linearGradient>
+    <radialGradient id="pr-bib" cx=".68" cy=".29" r=".74">
+      <stop stop-color="#fc5c2d"/><stop offset=".39" stop-color="#ff8041"/>
+      <stop offset=".73" stop-color="#ffac59"/><stop offset="1" stop-color="#ffd789"/>
+    </radialGradient>
+    <linearGradient id="pr-feather" x1=".42" y1=".19" x2=".68" y2=".55">
+      <stop stop-color="#164796"/><stop offset=".51" stop-color="#1f60d1"/><stop offset="1" stop-color="#6cb4ff"/>
+    </linearGradient>
+    <linearGradient id="pr-wing" x1=".14" y1=".84" x2=".85" y2=".03">
+      <stop stop-color="#31c6ee"/><stop offset=".47" stop-color="#68ccff"/><stop offset="1" stop-color="#dbfffe"/>
+    </linearGradient>
+    <linearGradient id="pr-light" x1=".11" y1="0" x2=".72" y2=".77">
+      <stop stop-color="#ffffff" stop-opacity=".46"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#e3faff" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="pr-gold" x1=".5" y1="0" x2=".57" y2=".92">
+      <stop stop-color="#fff4aa"/><stop offset=".46" stop-color="#ffce4c"/><stop offset=".54" stop-color="#ffad18"/><stop offset="1" stop-color="#f58b00"/>
+    </linearGradient>
+    <linearGradient id="pr-twig" x1="0" y1="0" x2=".02" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#9dd6ff"/>
+    </linearGradient>
+    <path id="pr-base" d="M70 4h116c43 0 66 23 66 66v116c0 43-23 66-66 66H70c-43 0-66-23-66-66V70C4 27 27 4 70 4Z"/>
+    <path id="pr-body" d="M41 212c-5-4 9-19 16-35 7-15 12-40 18-61 10-39 34-73.5 73-73.5 21 0 34 10 41 27L188 83c-6 8-1 14-1 28 0 36-34 68-77 65-19-1.5-25-4-38 9-9 9-26 31-31 27Z"/>
+    <path id="pr-fold" d="M60 167c5-16 10-35 15-51 10-23 40-34 69-23 5 12-8 24-28 32-24 10-45 15-56 42Z"/>
+  </defs>
+  <use href="#pr-base" fill="url(#pr-tile)"/>
+  <use href="#pr-base" fill="url(#pr-air)" stroke="url(#pr-edge)" stroke-width="1.15"/>
+  <g transform="translate(1 -7) scale(1.018)">
+  <use href="#pr-body" fill="#002e36" opacity=".11" transform="translate(1.5 3)"/>
+  <use href="#pr-body" fill="url(#pr-plume)"/>
+  <path d="M86 161C117 153 149 151 170 135Q186 122 186.5 104C185.6 96 182 90 188 83l1-13.5c-6-15-36-22-57 1-10 11-14 15-31 20C125 91 137 94 142 101L89 152Z" fill="url(#pr-bib)"/>
+  <path d="M75 116C87 94 117 85 144 94 151 112 126 145 84 165L53 184C62 162 69 135 75 116Z" fill="#12594e" opacity=".08"/>
+  <path d="M53 184c9-18 16-49 22-68l70-17c-3 19-29 47-54 62-13 7-29 15-38 23Z" fill="url(#pr-feather)"/>
+  <use href="#pr-fold" fill="url(#pr-wing)"/>
+  <use href="#pr-fold" fill="url(#pr-light)"/>
+  <path d="M65 157c15-23 38-24 63-38 11-6 16-12 17-20-1 12-13 20-30 27-18 7-39 13-50 31Z" fill="#e6f4ff" opacity=".38"/>
+  <circle cx="165.5" cy="71" r="7.25" fill="#15294a"/>
+  <circle cx="167.3" cy="68.1" r="2.18" fill="#fffce6"/>
+  <path d="M189 69.5c5 .5 12 2.3 16 4.1 1 .4 1.1 1.1 0 1.6l-17 8.3c-6 .1-7-2.6-4-7Z" fill="url(#pr-gold)"/>
+  </g>
+  <g transform="translate(5 -1)">
+  <path d="M84 199h97a7 7 0 0 1 0 14H84q4-7 0-14Z" fill="#fff" opacity=".91"/>
+  <path d="M82 199h99a7 7 0 0 1 0 14H82" stroke="url(#pr-twig)" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+  <path d="M86 206h86" stroke="#15294a" stroke-opacity=".28" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M181 178H97a7 7 0 0 0 0 14h84q-4-7 0-14Z" fill="#fff" opacity=".96"/>
+  <path d="M183 178H97a7 7 0 0 0 0 14h86" stroke="url(#pr-twig)" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+  <path d="M105 185h73" stroke="#15294a" stroke-opacity=".31" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M146 184h11.5v18l-5.75-3.5L146 202Z" fill="url(#pr-bib)"/>
+  </g>
+</svg>
+

@@ -1,0 +1,10 @@
+[package]
+authors = ["Pre by LINUX DO"]
+publish = false
+license-file = "../LICENSE"
+name = "parse-checks"
+version = "1.0.1"
+edition = "2021"
+
+[dependencies]
+perch-document = { path = "../crates/document" }

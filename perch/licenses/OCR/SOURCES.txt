@@ -1,0 +1,23 @@
+Perch offline OCR compatibility and character table, Windows x64
+
+PP-OCRv5_mobile_det_onnx and PP-OCRv5_mobile_rec_onnx
+Copyright PaddlePaddle / PaddleOCR Authors. Apache License 2.0.
+Apache license text: PaddleOCR-License.txt
+The optional ONNX files are user-supplied. Use the original bytes and the filenames below.
+
+det.onnx
+https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/blob/e6f4fa85f00e168c862bc462aebca69eef9b3d3d/inference.onnx
+
+rec.onnx
+https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/blob/ed152b8b495f84de93cda5709d768548a9127622/inference.onnx
+
+perch/src/ocr/ppkeys.txt (unaltered ppocrv5_dict.txt, also known as keys.txt)
+https://github.com/PaddlePaddle/PaddleOCR/blob/main/ppocr/utils/dict/ppocrv5_dict.txt
+
+onnxruntime.dll
+Microsoft ONNX Runtime v1.22.0, Windows x64, CPU. MIT license.
+The optional onnxruntime.dll can be extracted from the following release.
+https://github.com/microsoft/onnxruntime/releases/download/v1.22.0/onnxruntime-win-x64-1.22.0.zip
+SHA-256 of the downloaded archive:
+174c616efc0271194488642a72f1a514e01487da4dfe84c49296d66e40ebe0da
+See ONNXRuntime-License.txt and ThirdPartyNotices.txt.

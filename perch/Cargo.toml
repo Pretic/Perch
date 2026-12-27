@@ -1,0 +1,52 @@
+[package]
+authors.workspace = true
+publish = false
+name="perch-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+[lib]
+name = "perch_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name="Perch"
+path="src/main.rs"
+[features]
+qa-stdio = []
+field-qa = []
+default = []
+
+[dependencies]
+perch-document = { path = "../crates/document" }
+perch-index = { path = "../crates/index" }
+perch-search = { path = "../crates/search" }
+perch-embedding = { path = "../crates/embedding" }
+perch-platform = { path = "../crates/platform" }
+memchr="2"
+simdutf8="0.1.5"
+crc32fast="1"
+flate2={version="1",default-features=false,features=["rust_backend"]}
+anyhow="1"
+serde={version="1",features=["derive"]}
+serde_json="1"
+sha2="0.10"
+getrandom="0.3"
+zip={version="=2.4.2",default-features=false,features=["deflate"]}
+libloading="0.8"
+rusqlite={version="0.37",features=["bundled","hooks","backup"]}
+notify="8"
+walkdir="2"
+zstd={version="0.13",default-features=false}
+[target.'cfg(windows)'.dependencies]
+quick-xml="=0.37.5"
+windows-core="0.62"
+perch-capture = { path = "../crates/capture" }
+webview2-com="=0.39.1"
+windows = {version="0.62",features=["Win32_Networking_WinHttp","Win32_Foundation","Win32_System_Diagnostics_ToolHelp","Win32_System_RemoteDesktop","Win32_System_IO","Win32_System_Ioctl","Win32_System_WinRT","Media_Ocr","Graphics_Imaging","Globalization","Storage_Streams","Security_Cryptography","Win32_System_SystemInformation","Win32_System_WindowsProgramming","Win32_Storage_FileSystem","Win32_System_Ole","Win32_System_Variant","Win32_UI_Accessibility","Win32_Graphics_Dwm","Win32_UI_Input","Win32_Graphics_Gdi","Win32_System_Com","Win32_System_LibraryLoader","Win32_System_Threading","Win32_Security","Win32_UI_WindowsAndMessaging","Win32_UI_HiDpi","Win32_UI_Input_KeyboardAndMouse","Win32_UI_Shell","Win32_UI_Shell_Common","Win32_UI_Controls","Win32_System_Memory","Win32_System_DataExchange","Win32_System_Power","Win32_System_Registry"]}
+
+[[bin]]
+name = "Perch-Field"
+path = "field/main.rs"
+required-features = ["field-qa"]

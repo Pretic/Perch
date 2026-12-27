@@ -1,0 +1,13 @@
+PDFium component acknowledgements
+
+For distributions including the Windows PDFium rendering engine:
+
+This software is based in part on the work of the Independent JPEG Group.
+This software is based in part on the work of the FreeType Team.
+The FreeType Project is available at https://freetype.org/.
+
+We also acknowledge the authors of libpng and zlib.
+
+These components and the PDFium binary package retain their respective
+copyrights, licenses and warranty disclaimers. The accompanying PDFium
+notices are in runtime/pdfium-licenses/ in the Windows distribution.

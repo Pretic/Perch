@@ -1,0 +1,1986 @@
+{
+  "format": 1,
+  "registry": "registry+https://github.com/rust-lang/crates.io-index",
+  "packages": {
+    "adler2-2.0.1": {
+      "name": "adler2",
+      "version": "2.0.1",
+      "sha256": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "0BSD OR MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/adler2/2.0.1",
+      "repository": "https://github.com/oyvindln/adler2",
+      "revision": "89a031a0f42eeff31c70dc598b398cbf31f1680f",
+      "notices": {
+        "LICENSE-0BSD": "N001",
+        "LICENSE-APACHE": "N002",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "anyhow-1.0.105": {
+      "name": "anyhow",
+      "version": "1.0.105",
+      "sha256": "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/anyhow/1.0.105",
+      "repository": "https://github.com/dtolnay/anyhow",
+      "revision": "c89c9b82b155f701a20eb4a9d3609ad09df5a62f",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "arbitrary-1.5.0": {
+      "name": "arbitrary",
+      "version": "1.5.0",
+      "sha256": "3bc62ac97cc33321f50863d514c3bc38a453947a8f9e781137e47c7401020aed",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/arbitrary/1.5.0",
+      "repository": "https://github.com/rust-fuzz/arbitrary/",
+      "revision": "9807b599146c301a67e20692635352c9db70bff2",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N006",
+        "source headers": "N007"
+      }
+    },
+    "bitflags-2.13.2": {
+      "name": "bitflags",
+      "version": "2.13.2",
+      "sha256": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/bitflags/2.13.2",
+      "repository": "https://github.com/bitflags/bitflags",
+      "revision": "80ce9b545acb0bd42150695fc351889cac1d8eb4",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N008",
+        "source headers": "N009"
+      }
+    },
+    "block-buffer-0.10.4": {
+      "name": "block-buffer",
+      "version": "0.10.4",
+      "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/block-buffer/0.10.4",
+      "repository": "https://github.com/RustCrypto/utils",
+      "revision": "6d35952d3d3b124bc1049ad6fb406b42b1ce4bfe",
+      "notices": {
+        "LICENSE-APACHE": "N010",
+        "LICENSE-MIT": "N011"
+      }
+    },
+    "bumpalo-3.20.4": {
+      "name": "bumpalo",
+      "version": "3.20.4",
+      "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/bumpalo/3.20.4",
+      "repository": "https://github.com/fitzgen/bumpalo",
+      "revision": "9b301879f9c53ea2403d474187668fc1a46f3a1c",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N012",
+        "source headers": "N013"
+      }
+    },
+    "cc-1.14.0": {
+      "name": "cc",
+      "version": "1.14.0",
+      "sha256": "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/cc/1.14.0",
+      "repository": "https://github.com/rust-lang/cc-rs",
+      "revision": "5935be10609d2bbd2ad19da8d7bea6efffd12e32",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N014"
+      }
+    },
+    "cfb-0.17.0": {
+      "name": "cfb",
+      "version": "0.17.0",
+      "sha256": "e248fafff4fe4ec504973c4f6789f29f1b5d5131f2999949abba8e661275d197",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/cfb/0.17.0",
+      "repository": "https://github.com/mdsteele/rust-cfb",
+      "revision": "53c89df54a466422fb87e37c30186b14f1eb3247",
+      "notices": {
+        "LICENSE": "N015"
+      }
+    },
+    "cfg-if-1.0.5": {
+      "name": "cfg-if",
+      "version": "1.0.5",
+      "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/cfg-if/1.0.5",
+      "repository": "https://github.com/rust-lang/cfg-if",
+      "revision": "8b0a2b0fc1fa3b3741b9e72895f390cf499fe36f",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N014"
+      }
+    },
+    "core_detect-1.0.0": {
+      "name": "core_detect",
+      "version": "1.0.0",
+      "sha256": "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT/Apache-2.0",
+      "registry_url": "https://crates.io/crates/core_detect/1.0.0",
+      "repository": "https://github.com/thomcc/core_detect",
+      "revision": "a0f957776563806e7d20978471676e0db72892ba",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N016"
+      }
+    },
+    "cpufeatures-0.2.17": {
+      "name": "cpufeatures",
+      "version": "0.2.17",
+      "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/cpufeatures/0.2.17",
+      "repository": "https://github.com/RustCrypto/utils",
+      "revision": "9d92d5e95ab4c07c5d8bfd024bf2a17e96d20feb",
+      "notices": {
+        "LICENSE-APACHE": "N010",
+        "LICENSE-MIT": "N017"
+      }
+    },
+    "crc32fast-1.5.6": {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "sha256": "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/crc32fast/1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "revision": "1cc840080a9f59b95018683890a0bf870fb64526",
+      "notices": {
+        "LICENSE-APACHE": "N018",
+        "LICENSE-MIT": "N019"
+      }
+    },
+    "crossbeam-utils-0.8.23": {
+      "name": "crossbeam-utils",
+      "version": "0.8.23",
+      "sha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/crossbeam-utils/0.8.23",
+      "repository": "https://github.com/crossbeam-rs/crossbeam",
+      "revision": "2920c984290229ab4e0ca0452ef09e48a82063f3",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N020"
+      }
+    },
+    "crypto-common-0.1.7": {
+      "name": "crypto-common",
+      "version": "0.1.7",
+      "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/crypto-common/0.1.7",
+      "repository": "https://github.com/RustCrypto/traits",
+      "revision": "66a997ccf5776ce873da5a48e2885a9908e940f6",
+      "notices": {
+        "LICENSE-APACHE": "N010",
+        "LICENSE-MIT": "N021"
+      }
+    },
+    "derive_arbitrary-1.5.0": {
+      "name": "derive_arbitrary",
+      "version": "1.5.0",
+      "sha256": "1b034bd7d5f032402a2479444dcc6f74e36a03f31854d41680fb240ef682a1ac",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/derive_arbitrary/1.5.0",
+      "repository": "https://github.com/rust-fuzz/arbitrary",
+      "revision": "9807b599146c301a67e20692635352c9db70bff2",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N006"
+      }
+    },
+    "digest-0.10.7": {
+      "name": "digest",
+      "version": "0.10.7",
+      "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/digest/0.10.7",
+      "repository": "https://github.com/RustCrypto/traits",
+      "revision": "344389411fd9718a0742435152e933a9e71461ee",
+      "notices": {
+        "LICENSE-APACHE": "N010",
+        "LICENSE-MIT": "N022"
+      }
+    },
+    "displaydoc-0.2.7": {
+      "name": "displaydoc",
+      "version": "0.2.7",
+      "sha256": "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/displaydoc/0.2.7",
+      "repository": "https://github.com/yaahc/displaydoc",
+      "revision": "20016487354a96b22a7b97974483ae4f51a1bddc",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "encoding_rs-0.8.44": {
+      "name": "encoding_rs",
+      "version": "0.8.44",
+      "sha256": "89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+      "registry_url": "https://crates.io/crates/encoding_rs/0.8.44",
+      "repository": "https://github.com/hsivonen/encoding_rs",
+      "revision": "8e8556af3cf976392b993a9dbe07456a5ef58469",
+      "notices": {
+        "COPYRIGHT": "N023",
+        "LICENSE-APACHE": "N024",
+        "LICENSE-MIT": "N025",
+        "LICENSE-WHATWG": "N026",
+        "source headers": "N027"
+      }
+    },
+    "equivalent-1.0.3": {
+      "name": "equivalent",
+      "version": "1.0.3",
+      "sha256": "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "Apache-2.0 OR MIT",
+      "registry_url": "https://crates.io/crates/equivalent/1.0.3",
+      "repository": "https://github.com/indexmap-rs/equivalent",
+      "revision": "4ee88130bd4ab3229e785533da2af641be22deac",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N028"
+      }
+    },
+    "fallible-iterator-0.3.0": {
+      "name": "fallible-iterator",
+      "version": "0.3.0",
+      "sha256": "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT/Apache-2.0",
+      "registry_url": "https://crates.io/crates/fallible-iterator/0.3.0",
+      "repository": "https://github.com/sfackler/rust-fallible-iterator",
+      "revision": "11cfa0558045e52bdb473c9eab6a1eb35a54e302",
+      "notices": {
+        "LICENSE-APACHE": "N018",
+        "LICENSE-MIT": "N029"
+      }
+    },
+    "fallible-streaming-iterator-0.1.9": {
+      "name": "fallible-streaming-iterator",
+      "version": "0.1.9",
+      "sha256": "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT/Apache-2.0",
+      "registry_url": "https://crates.io/crates/fallible-streaming-iterator/0.1.9",
+      "repository": "https://github.com/sfackler/fallible-streaming-iterator",
+      "notices": {
+        "LICENSE-APACHE": "N018",
+        "LICENSE-MIT": "N030"
+      }
+    },
+    "find-msvc-tools-0.1.18": {
+      "name": "find-msvc-tools",
+      "version": "0.1.18",
+      "sha256": "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/find-msvc-tools/0.1.18",
+      "repository": "https://github.com/rust-lang/cc-rs",
+      "revision": "5935be10609d2bbd2ad19da8d7bea6efffd12e32",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N014",
+        "source headers": "N031"
+      }
+    },
+    "flate2-1.1.11": {
+      "name": "flate2",
+      "version": "1.1.11",
+      "sha256": "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/flate2/1.1.11",
+      "repository": "https://github.com/rust-lang/flate2-rs",
+      "revision": "cd06529164c5447958f309e649ffe6c9d6329865",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N032",
+        "source headers": "N033"
+      }
+    },
+    "fnv-1.0.7": {
+      "name": "fnv",
+      "version": "1.0.7",
+      "sha256": "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "Apache-2.0 / MIT",
+      "registry_url": "https://crates.io/crates/fnv/1.0.7",
+      "repository": "https://github.com/servo/rust-fnv",
+      "revision": "4b4784ebfd3332dc61f0640764d6f1140e03a9ab",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N034"
+      }
+    },
+    "foldhash-0.1.5": {
+      "name": "foldhash",
+      "version": "0.1.5",
+      "sha256": "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "Zlib",
+      "registry_url": "https://crates.io/crates/foldhash/0.1.5",
+      "repository": "https://github.com/orlp/foldhash",
+      "revision": "42461756c3760f9165c90d9626a49e36980a1e47",
+      "notices": {
+        "LICENSE": "N035"
+      }
+    },
+    "generic-array-0.14.7": {
+      "name": "generic-array",
+      "version": "0.14.7",
+      "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/generic-array/0.14.7",
+      "repository": "https://github.com/fizyk20/generic-array.git",
+      "revision": "1397d2bb40c406901b7827161b73b34b056cbe3a",
+      "notices": {
+        "LICENSE": "N036"
+      }
+    },
+    "getrandom-0.3.4": {
+      "name": "getrandom",
+      "version": "0.3.4",
+      "sha256": "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/getrandom/0.3.4",
+      "repository": "https://github.com/rust-random/getrandom",
+      "revision": "38e4ad38309a85b56eef4fc759535ccfc322ba9a",
+      "notices": {
+        "LICENSE-APACHE": "N037",
+        "LICENSE-MIT": "N038"
+      }
+    },
+    "getrandom-0.4.4": {
+      "name": "getrandom",
+      "version": "0.4.4",
+      "sha256": "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/getrandom/0.4.4",
+      "repository": "https://github.com/rust-random/getrandom",
+      "revision": "c825e843b9fc1dd4b9b678241faeb4114efc0bf3",
+      "notices": {
+        "LICENSE-APACHE": "N037",
+        "LICENSE-MIT": "N039"
+      }
+    },
+    "hashbrown-0.15.5": {
+      "name": "hashbrown",
+      "version": "0.15.5",
+      "sha256": "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/hashbrown/0.15.5",
+      "repository": "https://github.com/rust-lang/hashbrown",
+      "revision": "b751eef8e99ccf3652046ef4a9e1ec47c1bfb78d",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N040"
+      }
+    },
+    "hashbrown-0.17.2": {
+      "name": "hashbrown",
+      "version": "0.17.2",
+      "sha256": "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/hashbrown/0.17.2",
+      "repository": "https://github.com/rust-lang/hashbrown",
+      "revision": "838464314d0fac9e797c9dc1da99e5a4c07c54ae",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N040"
+      }
+    },
+    "hashlink-0.10.0": {
+      "name": "hashlink",
+      "version": "0.10.0",
+      "sha256": "7382cf6263419f2d8df38c55d7da83da5c18aef87fc7a7fc1fb1e344edfe14c1",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/hashlink/0.10.0",
+      "repository": "https://github.com/kyren/hashlink",
+      "revision": "11088cb368f93e1f61fc42e696b4ab89158ae70d",
+      "notices": {
+        "LICENSE-APACHE": "N041",
+        "LICENSE-MIT": "N042"
+      }
+    },
+    "indexmap-2.15.0": {
+      "name": "indexmap",
+      "version": "2.15.0",
+      "sha256": "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "Apache-2.0 OR MIT",
+      "registry_url": "https://crates.io/crates/indexmap/2.15.0",
+      "repository": "https://github.com/indexmap-rs/indexmap",
+      "revision": "ddc939061a3edc33f5e4d55645b0385631e81dcd",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N043"
+      }
+    },
+    "inotify-0.11.5": {
+      "name": "inotify",
+      "version": "0.11.5",
+      "sha256": "4cc00ea907cab49550b7da656f80ebb97be1b997d931fbcd28d39734e17ce592",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "ISC",
+      "registry_url": "https://crates.io/crates/inotify/0.11.5",
+      "repository": "https://github.com/hannobraun/inotify-rs",
+      "revision": "7f1a8001400b59e75345c47ab991eb21f0ba5a86",
+      "notices": {
+        "LICENSE": "N044"
+      }
+    },
+    "inotify-sys-0.1.8": {
+      "name": "inotify-sys",
+      "version": "0.1.8",
+      "sha256": "c033f80b2c113cdf91ab7a33faa9cbc014726dcad99880c8609af2a370edf37d",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "ISC",
+      "registry_url": "https://crates.io/crates/inotify-sys/0.1.8",
+      "repository": "https://github.com/hannobraun/inotify-sys",
+      "revision": "7777596bdf176fb25b4bc91a31cfede0c0afb3c3",
+      "notices": {
+        "LICENSE": "N044"
+      }
+    },
+    "itoa-1.0.19": {
+      "name": "itoa",
+      "version": "1.0.19",
+      "sha256": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/itoa/1.0.19",
+      "repository": "https://github.com/dtolnay/itoa",
+      "revision": "9339ca99a43c550b5ee36e2afe524d1c90413461",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "jobserver-0.1.35": {
+      "name": "jobserver",
+      "version": "0.1.35",
+      "sha256": "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/jobserver/0.1.35",
+      "repository": "https://github.com/rust-lang/jobserver-rs",
+      "revision": "85ba04e3cf89e5c10e7b82de69f6be6dff9d3ec3",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N014"
+      }
+    },
+    "js-sys-0.3.85": {
+      "name": "js-sys",
+      "version": "0.3.85",
+      "sha256": "8c942ebf8e95485ca0d52d97da7c5a2c387d0e7f0ba4c35e93bfcaee045955b3",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/js-sys/0.3.85",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys",
+      "revision": "a788f58f95cb6603ad2cbdf87571b27665d6cbd9",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N014"
+      }
+    },
+    "kqueue-1.2.1": {
+      "name": "kqueue",
+      "version": "1.2.1",
+      "sha256": "8d763e5b24120b4ddf50de6c92308156765aabfbbccebf401da7cff2d70a41ea",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/kqueue/1.2.1",
+      "repository": "https://gitlab.com/rust-kqueue/rust-kqueue",
+      "revision": "07a7ca818473e72467a1aa09102579d124fd8dc1",
+      "notices": {
+        "LICENSE": "N045"
+      }
+    },
+    "kqueue-sys-1.1.2": {
+      "name": "kqueue-sys",
+      "version": "1.1.2",
+      "sha256": "07293a4e297ac234359b510362495713f75ea345d5307140414f20c69ffeb087",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/kqueue-sys/1.1.2",
+      "repository": "https://gitlab.com/rust-kqueue/rust-kqueue-sys",
+      "revision": "64ff895bb38867e73ce056a6a8b5dfc29345c47d",
+      "notices": {
+        "LICENSE": "N045"
+      }
+    },
+    "libc-0.2.191": {
+      "name": "libc",
+      "version": "0.2.191",
+      "sha256": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/libc/0.2.191",
+      "repository": "https://github.com/rust-lang/libc",
+      "revision": "ccc2ff4aaab962f7fde7b8edda7379c045b1ca12",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N046"
+      }
+    },
+    "libloading-0.8.9": {
+      "name": "libloading",
+      "version": "0.8.9",
+      "sha256": "d7c4b02199fee7c5d21a5ae7d8cfa79a6ef5bb2fc834d6e9058e89c825efdc55",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "ISC",
+      "registry_url": "https://crates.io/crates/libloading/0.8.9",
+      "repository": "https://github.com/nagisa/rust_libloading/",
+      "revision": "f4ec9e702de2d0778bccff8525dc44e4cacac2d1",
+      "notices": {
+        "LICENSE": "N047"
+      }
+    },
+    "libsqlite3-sys-0.35.0": {
+      "name": "libsqlite3-sys",
+      "version": "0.35.0",
+      "sha256": "133c182a6a2c87864fe97778797e46c7e999672690dc9fa3ee8e241aa4a9c13f",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/libsqlite3-sys/0.35.0",
+      "repository": "https://github.com/rusqlite/rusqlite",
+      "revision": "44e0ef965580b94d59c5dfe8874b57ab5993a8f7",
+      "notices": {
+        "LICENSE": "N048",
+        "SQLite 3.50.2 (https://sqlite.org/copyright.html)": "N049"
+      }
+    },
+    "log-0.4.35": {
+      "name": "log",
+      "version": "0.4.35",
+      "sha256": "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/log/0.4.35",
+      "repository": "https://github.com/rust-lang/log",
+      "revision": "a46450ba763280c29d35b53aa8ad0ff1fc1d78d0",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N008",
+        "source headers": "N050"
+      }
+    },
+    "memchr-2.8.4": {
+      "name": "memchr",
+      "version": "2.8.4",
+      "sha256": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "Unlicense OR MIT",
+      "registry_url": "https://crates.io/crates/memchr/2.8.4",
+      "repository": "https://github.com/BurntSushi/memchr",
+      "revision": "9a179612d1a534ccd33546b9b21b44cc4ab3dfa6",
+      "notices": {
+        "COPYING": "N051",
+        "LICENSE-MIT": "N052"
+      }
+    },
+    "miniz_oxide-0.9.1": {
+      "name": "miniz_oxide",
+      "version": "0.9.1",
+      "sha256": "b63fbc4a50860e98e7b2aa7804ded1db5cbc3aff9193adaff57a6931bf7c4b4c",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/miniz_oxide/0.9.1",
+      "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+      "revision": "4e582392df3a739d2b0dfd2c537dc33e8942be38",
+      "notices": {
+        "LICENSE": "N053",
+        "LICENSE-APACHE.md": "N054",
+        "LICENSE-MIT.md": "N055",
+        "LICENSE-ZLIB.md": "N056"
+      }
+    },
+    "mio-1.2.6": {
+      "name": "mio",
+      "version": "1.2.6",
+      "sha256": "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/mio/1.2.6",
+      "repository": "https://github.com/tokio-rs/mio",
+      "revision": "b6b7167781c1e6627d68896793782ed19d4064fe",
+      "notices": {
+        "LICENSE": "N057"
+      }
+    },
+    "multiversion_no_op-1.0.0": {
+      "name": "multiversion_no_op",
+      "version": "1.0.0",
+      "sha256": "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "Apache-2.0 OR MIT",
+      "registry_url": "https://crates.io/crates/multiversion_no_op/1.0.0",
+      "repository": "https://github.com/hsivonen/multiversion_no_op",
+      "revision": "5463f2d9272305f21eed5111eaf221a195abf2f4",
+      "notices": {
+        "COPYRIGHT": "N058",
+        "LICENSE-APACHE": "N024",
+        "LICENSE-MIT": "N025",
+        "source headers": "N059"
+      }
+    },
+    "notify-8.2.2": {
+      "name": "notify",
+      "version": "8.2.2",
+      "sha256": "c41a04a5f59df9322cc657286dd2d79f90816119b22c5f847607c850110205ab",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "CC0-1.0",
+      "registry_url": "https://crates.io/crates/notify/8.2.2",
+      "repository": "https://github.com/notify-rs/notify.git",
+      "revision": "603674a8c7b7dfa396b2cc9925f75606a18bf295",
+      "notices": {
+        "LICENSE-CC0": "N060"
+      }
+    },
+    "notify-types-2.3.1": {
+      "name": "notify-types",
+      "version": "2.3.1",
+      "sha256": "cbd044e85df3d939d8e32a1c35a3b737c7d0a4eeb7acd737bd207644e00f4e5f",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/notify-types/2.3.1",
+      "repository": "https://github.com/notify-rs/notify.git",
+      "revision": "136a7478cb6053f8fed22c2ba9e86a512b9a5774",
+      "notices": {
+        "LICENSE-APACHE": "N061",
+        "LICENSE-MIT": "N062"
+      }
+    },
+    "objc2-core-foundation-0.3.2": {
+      "name": "objc2-core-foundation",
+      "version": "0.3.2",
+      "sha256": "2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "registry_url": "https://crates.io/crates/objc2-core-foundation/0.3.2",
+      "repository": "https://github.com/madsmtm/objc2",
+      "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "notice_url": "https://github.com/madsmtm/objc2/blob/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+      "option": "Apache-2.0",
+      "notices": {
+        "repository LICENSE.md": "N063",
+        "Apache-2.0": "N064"
+      }
+    },
+    "objc2-core-services-0.3.2": {
+      "name": "objc2-core-services",
+      "version": "0.3.2",
+      "sha256": "583300ad934cba24ff5292aee751ecc070f7ca6b39a574cc21b7b5e588e06a0b",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "registry_url": "https://crates.io/crates/objc2-core-services/0.3.2",
+      "repository": "https://github.com/madsmtm/objc2",
+      "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "notice_url": "https://github.com/madsmtm/objc2/blob/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+      "option": "Apache-2.0",
+      "notices": {
+        "repository LICENSE.md": "N063",
+        "Apache-2.0": "N064"
+      }
+    },
+    "once_cell-1.21.3": {
+      "name": "once_cell",
+      "version": "1.21.3",
+      "sha256": "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/once_cell/1.21.3",
+      "repository": "https://github.com/matklad/once_cell",
+      "revision": "29e3d93cf0367fc6c295785b282b8101127a3e16",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "pinyin-0.11.0": {
+      "name": "pinyin",
+      "version": "0.11.0",
+      "sha256": "e225f595052d9c46045755be4b8d7950b6d9f3c33e0c0b74ba58f11bbfa8c64b",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/pinyin/0.11.0",
+      "repository": "https://github.com/mozillazg/rust-pinyin",
+      "revision": "76fc7d30de40c85f4cc7e8e138da677a172a78b4",
+      "notices": {
+        "LICENSE": "N065",
+        "pinyin-data 0.15.0 (https://github.com/mozillazg/pinyin-data/tree/v0.15.0)": "N065",
+        "Unicode data (https://www.unicode.org/license.txt)": "N066"
+      }
+    },
+    "pkg-config-0.3.34": {
+      "name": "pkg-config",
+      "version": "0.3.34",
+      "sha256": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/pkg-config/0.3.34",
+      "repository": "https://github.com/rust-lang/pkg-config-rs",
+      "revision": "a8852cc148f8f7d504bf3a62444c298dcd3637f0",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N014"
+      }
+    },
+    "proc-macro2-1.0.107": {
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/proc-macro2/1.0.107",
+      "repository": "https://github.com/dtolnay/proc-macro2",
+      "revision": "ed8a5497669cd63db33bf24646f261b012bbbc4a",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "quick-xml-0.37.5": {
+      "name": "quick-xml",
+      "version": "0.37.5",
+      "sha256": "331e97a1af0bf59823e6eadffe373d7b27f485be8748f71471c662c1f269b7fb",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/quick-xml/0.37.5",
+      "repository": "https://github.com/tafia/quick-xml",
+      "revision": "a018365abc4743b4abbd53892a7362b3f239bbd1",
+      "notices": {
+        "LICENSE-MIT.md": "N067"
+      }
+    },
+    "quote-1.0.47": {
+      "name": "quote",
+      "version": "1.0.47",
+      "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/quote/1.0.47",
+      "repository": "https://github.com/dtolnay/quote",
+      "revision": "723dcb47d3f0ddc896e17287c8a8d3f2ea2317d5",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "r-efi-5.3.0": {
+      "name": "r-efi",
+      "version": "5.3.0",
+      "sha256": "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+      "registry_url": "https://crates.io/crates/r-efi/5.3.0",
+      "repository": "https://github.com/r-efi/r-efi",
+      "revision": "97b55bed1c2c91dcbf787674849f05337ff80b33",
+      "option": "MIT",
+      "notices": {
+        "AUTHORS (MIT terms and copyright)": "N068"
+      }
+    },
+    "r-efi-7.2.0": {
+      "name": "r-efi",
+      "version": "7.2.0",
+      "sha256": "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+      "registry_url": "https://crates.io/crates/r-efi/7.2.0",
+      "repository": "https://github.com/r-efi/r-efi",
+      "revision": "c0371abfefa6e779867c378f62f750747e320ca9",
+      "option": "MIT",
+      "notices": {
+        "AUTHORS (MIT terms and copyright)": "N068"
+      }
+    },
+    "rusqlite-0.37.0": {
+      "name": "rusqlite",
+      "version": "0.37.0",
+      "sha256": "165ca6e57b20e1351573e3729b958bc62f0e48025386970b6e4d29e7a7e71f3f",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/rusqlite/0.37.0",
+      "repository": "https://github.com/rusqlite/rusqlite",
+      "revision": "44e0ef965580b94d59c5dfe8874b57ab5993a8f7",
+      "notices": {
+        "LICENSE": "N048"
+      }
+    },
+    "rustversion-1.0.23": {
+      "name": "rustversion",
+      "version": "1.0.23",
+      "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/rustversion/1.0.23",
+      "repository": "https://github.com/dtolnay/rustversion",
+      "revision": "3a7c76605450b9a7299c6502a421909de9126a59",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "same-file-1.0.6": {
+      "name": "same-file",
+      "version": "1.0.6",
+      "sha256": "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "Unlicense/MIT",
+      "registry_url": "https://crates.io/crates/same-file/1.0.6",
+      "repository": "https://github.com/BurntSushi/same-file",
+      "revision": "5799cd323b8eefd17a089c950dac113f66c89c9e",
+      "notices": {
+        "COPYING": "N051",
+        "LICENSE-MIT": "N069"
+      }
+    },
+    "scopeguard-1.2.0": {
+      "name": "scopeguard",
+      "version": "1.2.0",
+      "sha256": "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/scopeguard/1.2.0",
+      "repository": "https://github.com/bluss/scopeguard",
+      "revision": "bb988222848d39b0b9037b29da3a3a1eb05ebf4b",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N070"
+      }
+    },
+    "serde-1.0.230": {
+      "name": "serde",
+      "version": "1.0.230",
+      "sha256": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/serde/1.0.230",
+      "repository": "https://github.com/serde-rs/serde",
+      "revision": "0233d417233589e5429d6235cacdb93d738d543a",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "serde_core-1.0.230": {
+      "name": "serde_core",
+      "version": "1.0.230",
+      "sha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/serde_core/1.0.230",
+      "repository": "https://github.com/serde-rs/serde",
+      "revision": "0233d417233589e5429d6235cacdb93d738d543a",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "serde_derive-1.0.230": {
+      "name": "serde_derive",
+      "version": "1.0.230",
+      "sha256": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/serde_derive/1.0.230",
+      "repository": "https://github.com/serde-rs/serde",
+      "revision": "0233d417233589e5429d6235cacdb93d738d543a",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "serde_json-1.0.157": {
+      "name": "serde_json",
+      "version": "1.0.157",
+      "sha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/serde_json/1.0.157",
+      "repository": "https://github.com/serde-rs/json",
+      "revision": "fb0e0849a5f39efdf2847519d762fd130ec9f290",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003",
+        "source headers": "N071"
+      }
+    },
+    "sha2-0.10.9": {
+      "name": "sha2",
+      "version": "0.10.9",
+      "sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/sha2/0.10.9",
+      "repository": "https://github.com/RustCrypto/hashes",
+      "revision": "82c36a428f8d6f05f3bfccdedb243e9d1f85359d",
+      "notices": {
+        "LICENSE-APACHE": "N010",
+        "LICENSE-MIT": "N072"
+      }
+    },
+    "shlex-2.0.1": {
+      "name": "shlex",
+      "version": "2.0.1",
+      "sha256": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/shlex/2.0.1",
+      "repository": "https://github.com/comex/rust-shlex",
+      "revision": "e82b1411beb7c92871c2c078c9ab415bbcf207ef",
+      "notices": {
+        "LICENSE-APACHE": "N073",
+        "LICENSE-MIT": "N074",
+        "source headers": "N075"
+      }
+    },
+    "simd-adler32-0.3.10": {
+      "name": "simd-adler32",
+      "version": "0.3.10",
+      "sha256": "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/simd-adler32/0.3.10",
+      "repository": "https://github.com/mcountryman/simd-adler32",
+      "revision": "d93164f98d7fe2daf883f2e1bec82778dd26199a",
+      "notices": {
+        "LICENSE.md": "N076"
+      }
+    },
+    "simdutf8-0.1.5": {
+      "name": "simdutf8",
+      "version": "0.1.5",
+      "sha256": "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/simdutf8/0.1.5",
+      "repository": "https://github.com/rusticstuff/simdutf8",
+      "revision": "87ee8d9d20b849eae1974a82b248ee6fe7491bcc",
+      "notices": {
+        "LICENSE-Apache": "N054",
+        "LICENSE-MIT": "N077"
+      }
+    },
+    "smallvec-1.16.6": {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "sha256": "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/smallvec/1.16.6",
+      "repository": "https://github.com/smallvec/smallvec",
+      "revision": "347b5c346168f9648bf4298d6ed49deda7e18aeb",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N078"
+      }
+    },
+    "syn-2.0.119": {
+      "name": "syn",
+      "version": "2.0.119",
+      "sha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/syn/2.0.119",
+      "repository": "https://github.com/dtolnay/syn",
+      "revision": "3295f9e9841785ac88a5e558c884854d5fb7d67f",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "syn-3.0.10": {
+      "name": "syn",
+      "version": "3.0.10",
+      "sha256": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/syn/3.0.10",
+      "repository": "https://github.com/dtolnay/syn",
+      "revision": "97ec37dda8a893a460066da694fd1eb7cb30538a",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "thiserror-2.0.21": {
+      "name": "thiserror",
+      "version": "2.0.21",
+      "sha256": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/thiserror/2.0.21",
+      "repository": "https://github.com/dtolnay/thiserror",
+      "revision": "b1827ee06f81a7d7f954e676771e19a97f9f8e3b",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "thiserror-impl-2.0.21": {
+      "name": "thiserror-impl",
+      "version": "2.0.21",
+      "sha256": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/thiserror-impl/2.0.21",
+      "repository": "https://github.com/dtolnay/thiserror",
+      "revision": "b1827ee06f81a7d7f954e676771e19a97f9f8e3b",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "typenum-1.20.1": {
+      "name": "typenum",
+      "version": "1.20.1",
+      "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/typenum/1.20.1",
+      "repository": "https://github.com/paholg/typenum",
+      "revision": "0db9a0f731981f29266b63586c29fa07e4477b1a",
+      "notices": {
+        "LICENSE": "N079",
+        "LICENSE-APACHE": "N080",
+        "LICENSE-MIT": "N081"
+      }
+    },
+    "unicode-ident-1.0.27": {
+      "name": "unicode-ident",
+      "version": "1.0.27",
+      "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "registry_url": "https://crates.io/crates/unicode-ident/1.0.27",
+      "repository": "https://github.com/dtolnay/unicode-ident",
+      "revision": "c1ac3afb721f3cea6527bc2255340a04d0de3ca0",
+      "notices": {
+        "LICENSE-APACHE": "N004",
+        "LICENSE-MIT": "N003",
+        "LICENSE-UNICODE": "N082"
+      }
+    },
+    "uuid-1.20.0": {
+      "name": "uuid",
+      "version": "1.20.0",
+      "sha256": "ee48d38b119b0cd71fe4141b30f5ba9c7c5d9f4e7a3a8b4a674e4b6ef789976f",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "Apache-2.0 OR MIT",
+      "registry_url": "https://crates.io/crates/uuid/1.20.0",
+      "repository": "https://github.com/uuid-rs/uuid",
+      "revision": "c3346ddf2a78ecadefbadaa83d22e263342745ca",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N083",
+        "source headers": "N084",
+        "src/rng.rs (optional webcrypto)": "N085"
+      }
+    },
+    "vcpkg-0.2.15": {
+      "name": "vcpkg",
+      "version": "0.2.15",
+      "sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT/Apache-2.0",
+      "registry_url": "https://crates.io/crates/vcpkg/0.2.15",
+      "repository": "https://github.com/mcgoo/vcpkg-rs",
+      "revision": "e7d37e095ef2aa85c80242aa3850d442832b7b54",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N086"
+      }
+    },
+    "version_check-0.9.5": {
+      "name": "version_check",
+      "version": "0.9.5",
+      "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock"
+      ],
+      "license": "MIT/Apache-2.0",
+      "registry_url": "https://crates.io/crates/version_check/0.9.5",
+      "repository": "https://github.com/SergioBenitez/version_check",
+      "revision": "d77ef9f27cc336719b2d839d09ee6635dd22f758",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N087"
+      }
+    },
+    "walkdir-2.5.1": {
+      "name": "walkdir",
+      "version": "2.5.1",
+      "sha256": "b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "Unlicense/MIT",
+      "registry_url": "https://crates.io/crates/walkdir/2.5.1",
+      "repository": "https://github.com/BurntSushi/walkdir",
+      "revision": "c00aa730c3e58ebe9677052c5f123f80d53fc9ff",
+      "notices": {
+        "COPYING": "N051",
+        "LICENSE-MIT": "N052"
+      }
+    },
+    "wasi-0.11.1+wasi-snapshot-preview1": {
+      "name": "wasi",
+      "version": "0.11.1+wasi-snapshot-preview1",
+      "sha256": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "registry_url": "https://crates.io/crates/wasi/0.11.1+wasi-snapshot-preview1",
+      "repository": "https://github.com/bytecodealliance/wasi",
+      "revision": "f136a81add9706ed0b36ac3c4b0da943de8e690d",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-Apache-2.0_WITH_LLVM-exception": "N088",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "wasip2-1.0.4+wasi-0.2.12": {
+      "name": "wasip2",
+      "version": "1.0.4+wasi-0.2.12",
+      "sha256": "b67efb37e106e55ce722a510d6b5f9c17f083e5fc79afc2badeb12cc313d9487",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "registry_url": "https://crates.io/crates/wasip2/1.0.4+wasi-0.2.12",
+      "repository": "https://github.com/bytecodealliance/wasi-rs",
+      "revision": "1edbc7add705b075d28436b26057ca9aa5a5a492",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-Apache-2.0_WITH_LLVM-exception": "N088",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "wasm-bindgen-0.2.108": {
+      "name": "wasm-bindgen",
+      "version": "0.2.108",
+      "sha256": "64024a30ec1e37399cf85a7ffefebdb72205ca1c972291c51512360d90bd8566",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/wasm-bindgen/0.2.108",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+      "revision": "a788f58f95cb6603ad2cbdf87571b27665d6cbd9",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N014"
+      }
+    },
+    "wasm-bindgen-macro-0.2.108": {
+      "name": "wasm-bindgen-macro",
+      "version": "0.2.108",
+      "sha256": "008b239d9c740232e71bd39e8ef6429d27097518b6b30bdf9086833bd5b6d608",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/wasm-bindgen-macro/0.2.108",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+      "revision": "a788f58f95cb6603ad2cbdf87571b27665d6cbd9",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N014"
+      }
+    },
+    "wasm-bindgen-macro-support-0.2.108": {
+      "name": "wasm-bindgen-macro-support",
+      "version": "0.2.108",
+      "sha256": "5256bae2d58f54820e6490f9839c49780dff84c65aeab9e772f15d5f0e913a55",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/wasm-bindgen-macro-support/0.2.108",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro-support",
+      "revision": "a788f58f95cb6603ad2cbdf87571b27665d6cbd9",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N014"
+      }
+    },
+    "wasm-bindgen-shared-0.2.108": {
+      "name": "wasm-bindgen-shared",
+      "version": "0.2.108",
+      "sha256": "1f01b580c9ac74c8d8f0c0e4afb04eeef2acf145458e52c03845ee9cd23e3d12",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/wasm-bindgen-shared/0.2.108",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+      "revision": "a788f58f95cb6603ad2cbdf87571b27665d6cbd9",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-MIT": "N014"
+      }
+    },
+    "web-time-1.1.0": {
+      "name": "web-time",
+      "version": "1.1.0",
+      "sha256": "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/web-time/1.1.0",
+      "repository": "https://github.com/daxpedda/web-time",
+      "revision": "2d200ded30bbcab66f6a4bfa277ac546685728db",
+      "notices": {
+        "LICENSE-APACHE": "N089",
+        "LICENSE-MIT": "N090"
+      }
+    },
+    "webview2-com-0.39.1": {
+      "name": "webview2-com",
+      "version": "0.39.1",
+      "sha256": "3f89fca7a704cee10dcb3654c1dbb8941d1783132f1917358af75bec37a7d7e6",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/webview2-com/0.39.1",
+      "repository": "https://github.com/wravery/webview2-rs",
+      "revision": "edc2caf886175ccaebe86078c9cfe1ae2a187328",
+      "notice_url": "https://github.com/wravery/webview2-rs/blob/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
+      "notices": {
+        "repository LICENSE": "N091"
+      }
+    },
+    "webview2-com-macros-0.8.1": {
+      "name": "webview2-com-macros",
+      "version": "0.8.1",
+      "sha256": "67a921c1b6914c367b2b823cd4cde6f96beec77d30a939c8199bb377cf9b9b54",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/webview2-com-macros/0.8.1",
+      "repository": "https://github.com/wravery/webview2-rs",
+      "revision": "dffa41a8a46d3f5565eefbff2de57d38d399f158",
+      "notice_url": "https://github.com/wravery/webview2-rs/blob/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE",
+      "notices": {
+        "repository LICENSE": "N091"
+      }
+    },
+    "webview2-com-sys-0.39.1": {
+      "name": "webview2-com-sys",
+      "version": "0.39.1",
+      "sha256": "b3a07132775117d6065853d9d1178157b8c90e228de47129d6bce2c7edebedfb",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/webview2-com-sys/0.39.1",
+      "repository": "https://github.com/wravery/webview2-rs",
+      "revision": "edc2caf886175ccaebe86078c9cfe1ae2a187328",
+      "notice_url": "https://github.com/wravery/webview2-rs/blob/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
+      "notices": {
+        "repository LICENSE": "N091"
+      }
+    },
+    "winapi-util-0.1.11": {
+      "name": "winapi-util",
+      "version": "0.1.11",
+      "sha256": "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "Unlicense OR MIT",
+      "registry_url": "https://crates.io/crates/winapi-util/0.1.11",
+      "repository": "https://github.com/BurntSushi/winapi-util",
+      "revision": "803874c57dc1f10ecd42f7c86d9de72f53818432",
+      "notices": {
+        "COPYING": "N051",
+        "LICENSE-MIT": "N069"
+      }
+    },
+    "windows-0.62.2": {
+      "name": "windows",
+      "version": "0.62.2",
+      "sha256": "527fadee13e0c05939a6a05d5bd6eec6cd2e3dbd648b9f8e447c6518133d8580",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows/0.62.2",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "windows-collections-0.3.2": {
+      "name": "windows-collections",
+      "version": "0.3.2",
+      "sha256": "23b2d95af1a8a14a3c7367e1ed4fc9c20e0a26e79551b1454d72583c97cc6610",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows-collections/0.3.2",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "windows-core-0.62.2": {
+      "name": "windows-core",
+      "version": "0.62.2",
+      "sha256": "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows-core/0.62.2",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "windows-future-0.3.2": {
+      "name": "windows-future",
+      "version": "0.3.2",
+      "sha256": "e1d6f90251fe18a279739e78025bd6ddc52a7e22f921070ccdc67dde84c605cb",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows-future/0.3.2",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "windows-implement-0.60.2": {
+      "name": "windows-implement",
+      "version": "0.60.2",
+      "sha256": "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows-implement/0.60.2",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "windows-interface-0.59.3": {
+      "name": "windows-interface",
+      "version": "0.59.3",
+      "sha256": "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows-interface/0.59.3",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "windows-link-0.2.1": {
+      "name": "windows-link",
+      "version": "0.2.1",
+      "sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows-link/0.2.1",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "d468916ac27a36fb8a12bafc1bf5c0ec2fe92238",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "windows-numerics-0.3.1": {
+      "name": "windows-numerics",
+      "version": "0.3.1",
+      "sha256": "6e2e40844ac143cdb44aead537bbf727de9b044e107a0f1220392177d15b0f26",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows-numerics/0.3.1",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "windows-result-0.4.1": {
+      "name": "windows-result",
+      "version": "0.4.1",
+      "sha256": "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows-result/0.4.1",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "windows-strings-0.5.1": {
+      "name": "windows-strings",
+      "version": "0.5.1",
+      "sha256": "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows-strings/0.5.1",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "windows-sys-0.61.2": {
+      "name": "windows-sys",
+      "version": "0.61.2",
+      "sha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows-sys/0.61.2",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "32c3144490c016fe496a0aed769bce60987a2e9d",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "windows-threading-0.2.1": {
+      "name": "windows-threading",
+      "version": "0.2.1",
+      "sha256": "3949bd5b99cafdf1c7ca86b43ca564028dfe27d66958f2470940f73d86d75b37",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "registry_url": "https://crates.io/crates/windows-threading/0.2.1",
+      "repository": "https://github.com/microsoft/windows-rs",
+      "revision": "d468916ac27a36fb8a12bafc1bf5c0ec2fe92238",
+      "notices": {
+        "license-apache-2.0": "N092",
+        "license-mit": "N093"
+      }
+    },
+    "wit-bindgen-0.57.1": {
+      "name": "wit-bindgen",
+      "version": "0.57.1",
+      "sha256": "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "registry_url": "https://crates.io/crates/wit-bindgen/0.57.1",
+      "repository": "https://github.com/bytecodealliance/wit-bindgen",
+      "revision": "2e00369a643c0c8048b8636401e36b0cbf2dfb05",
+      "notices": {
+        "LICENSE-APACHE": "N005",
+        "LICENSE-Apache-2.0_WITH_LLVM-exception": "N088",
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "zip-2.4.2": {
+      "name": "zip",
+      "version": "2.4.2",
+      "sha256": "fabe6324e908f85a1c52063ce7aa26b68dcb7eb6dbc83a2d148403c9bc3eba50",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/zip/2.4.2",
+      "repository": "https://github.com/zip-rs/zip2.git",
+      "revision": "2283915c1e03477ce7cf9e6a0cfb92408c6108ec",
+      "notices": {
+        "LICENSE": "N094"
+      }
+    },
+    "zmij-1.0.23": {
+      "name": "zmij",
+      "version": "1.0.23",
+      "sha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+      "locks": [
+        "Cargo.lock",
+        "installer/Cargo.lock",
+        "installer/diagnostic/Cargo.lock"
+      ],
+      "license": "MIT",
+      "registry_url": "https://crates.io/crates/zmij/1.0.23",
+      "repository": "https://github.com/dtolnay/zmij",
+      "revision": "7b7cc48b58028e8af7be87e94c0c1c8936f1a57c",
+      "notices": {
+        "LICENSE-MIT": "N003"
+      }
+    },
+    "zopfli-0.8.4": {
+      "name": "zopfli",
+      "version": "0.8.4",
+      "sha256": "aaf7fc5d30c28483d93805c4a5e12b05bbb52407fa67c5f8bd552374cd01fb11",
+      "locks": [
+        "Cargo.lock",
+        "bigtests/Cargo.lock",
+        "parser-tests/Cargo.lock"
+      ],
+      "license": "Apache-2.0",
+      "registry_url": "https://crates.io/crates/zopfli/0.8.4",
+      "repository": "https://github.com/zopfli-rs/zopfli",
+      "revision": "62df3aebea9f458558984b106f87e980d4077c2f",
+      "notices": {
+        "COPYING": "N095"
+      }
+    },
+    "zstd-0.13.6": {
+      "name": "zstd",
+      "version": "0.13.6",
+      "sha256": "b04655dc7bf4abd8ebe23dac6bef20fceea52a29ad19e37a4101b3951d7e8b45",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "BSD-3-Clause",
+      "registry_url": "https://crates.io/crates/zstd/0.13.6",
+      "repository": "https://github.com/gyscos/zstd-rs",
+      "revision": "5db5b963a41a2a85b9aa0ff1fc55cad1946da1ee",
+      "notices": {
+        "LICENSE": "N096"
+      }
+    },
+    "zstd-safe-7.4.2": {
+      "name": "zstd-safe",
+      "version": "7.4.2",
+      "sha256": "df2575690b2a3eccad509fe7898cdde32a5afca06a06449ff4dcfb318c7b7281",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "BSD-3-Clause",
+      "registry_url": "https://crates.io/crates/zstd-safe/7.4.2",
+      "repository": "https://github.com/gyscos/zstd-rs",
+      "revision": "5db5b963a41a2a85b9aa0ff1fc55cad1946da1ee",
+      "notices": {
+        "LICENSE": "N096"
+      }
+    },
+    "zstd-sys-2.2.0+zstd.1.6.0": {
+      "name": "zstd-sys",
+      "version": "2.2.0+zstd.1.6.0",
+      "sha256": "c3f4089cda6dda4dc43c43dd9f8964140064fd2f752f3da46c3a483c3c175160",
+      "locks": [
+        "Cargo.lock"
+      ],
+      "license": "BSD-3-Clause AND BSD-2-Clause",
+      "registry_url": "https://crates.io/crates/zstd-sys/2.2.0+zstd.1.6.0",
+      "repository": "https://github.com/gyscos/zstd-rs",
+      "revision": "3ba9bc99e92a4ecce04f6fff0d7a3e86337f8c17",
+      "notices": {
+        "LICENSE": "N096",
+        "LICENSE.BSD-2-Clause": "N097",
+        "LICENSE.BSD-3-Clause": "N098",
+        "zstd/LICENSE (BSD option)": "N099",
+        "zstd/lib/dictBuilder/divsufsort.c": "N100",
+        "zstd/lib/common/threading.c": "N101",
+        "zstd/lib/common/xxhash.h": "N102"
+      }
+    }
+  },
+  "inputs": {
+    "pinyin-data-LICENSE.txt": "9c048697be2502a16e8bcb282d5d465a07295b2def0ffb05a269c5d39dbe1586",
+    "rust-upstream/Apache-2.0.txt": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+    "rust-upstream/MinGW-CRT.txt": "2889bd333bef2e701b9544787c745362f3239a484d96d2386c7f96be6640b5ff",
+    "rust-upstream/Unicode-3.0.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "rust-upstream/WebView2-Rust-MIT.txt": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+    "rust-upstream/objc2-NOTICE.txt": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+  },
+  "notice_sha256": "1d987a881b7572b11e7383097b9716d854c4dfec11464903621f77aca8dfca95",
+  "wps_sha256": "64b1fe4e56cc54403ace90bf4bbbaa79c186ed8f8485fac1f2c697091febb179"
+}

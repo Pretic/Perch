@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+# Preserve fixture checksums, original third-party notices and embedded scripts.
+*.txt -text
+*.ps1 -text
+*.ico binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.dll binary
+*.exe binary
+*.traineddata binary
+

@@ -1,0 +1,15 @@
+[package]
+authors.workspace = true
+publish = false
+name = "perch-index"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+
+[dependencies]
+memchr="2"
+anyhow="1"
+sha2="0.10"
+rusqlite={version="0.37",features=["bundled"]}
+zstd={version="0.13",default-features=false}

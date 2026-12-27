@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="mint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>格式转换 · Perch</title>
+<style>
+*{box-sizing:border-box}
+:root{font:13px/1.5 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;--ink:#1d3635;--sub:#506766;--line:#dbe6e3;--brand:#086c60;--mint:#e4f4ef;--pale:#f5faf8;--paper:#fff;--bad:#b14126;--ol:#2a8b76;--bg:#f5f8f7;--shade:#cdece3;--cta:#127464;--cta-dark:#07665c;--on-cta:#fff;--shadow:0 1px 3px #194a4310}
+:root[data-theme=night]{color-scheme:dark;--paper:#182633;--pale:#1f3344;--mint:#1c464c;--brand:#8be3d2;--sub:#b1c3d2;--ink:#e5edf6;--line:#364959;--bad:#ffb299;--ol:#78dcc8;--bg:#111c28;--shade:#27424e;--cta:#92e4d7;--cta-dark:#6accbe;--on-cta:#123136}
+:root[data-theme=night] .icon.pdf{color:#ffb29f}:root[data-theme=night] .icon.text{color:#a1c1ff}:root[data-theme=night] .icon.image{color:#c2afff}:root[data-theme=night] .icon.slides{color:#ffb182}
+:root[data-theme=neon]{--ink:#302451;--sub:#625379;--line:#ded5f2;--brand:#6331ab;--mint:#ede6ff;--pale:#f8f6ff;--ol:#8055cf;--bg:#f9f7ff;--shade:#e5dcff;--cta:#7548c8;--cta-dark:#5731ac}
+:root[data-theme=cloud]{--ink:#1e314b;--sub:#526482;--line:#dbe4f2;--brand:#115db2;--mint:#e5efff;--pale:#f5f8ff;--ol:#3780cd;--bg:#f5f7fb;--shade:#dcecff;--cta:#1d6ecd;--cta-dark:#1058a9}
+:root[data-cycle=dawn]{--ink:#472e3c;--sub:#72505f;--line:#efdee1;--brand:#a03756;--mint:#ffebeb;--pale:#fff7f4;--ol:#bd5d70;--bg:#fcf7f5;--shade:#ffdfce;--cta:#b24163;--cta-dark:#9c3753}
+:root[data-cycle=breeze]{--ink:#1d3635;--sub:#506766;--line:#dbe6e3;--brand:#096b5c;--mint:#e4f4ef;--pale:#f5faf8;--ol:#2a8b76;--bg:#f5f8f7;--shade:#cdece3;--cta:#127464;--cta-dark:#07665c}
+:root[data-cycle=sunset]{--ink:#482e41;--sub:#714f65;--line:#eddde7;--brand:#9a395a;--mint:#ffecf3;--pale:#fff6f9;--ol:#b85978;--bg:#fbf6fa;--shade:#ffd9c3;--cta:#af4566;--cta-dark:#8a3250}
+:root[data-cycle=dusk]{--ink:#302754;--sub:#5c5376;--line:#dcd8ef;--brand:#504396;--mint:#eae7ff;--pale:#f6f5ff;--ol:#7465bf;--bg:#f6f6fe;--shade:#e3e1ff;--cta:#6051ab;--cta-dark:#493b93}
+body{margin:0;background:radial-gradient(ellipse 70% 40% at 5% 0%,var(--shade),transparent),var(--bg);color:var(--ink);height:100vh;display:flex;flex-direction:column;user-select:none}
+:root[data-cycle] body{background:radial-gradient(ellipse 62% 36% at 0 0,var(--shade),transparent),radial-gradient(ellipse 52% 25% at 77% -4%,#ffd1af4a,transparent),radial-gradient(ellipse 50% 58% at 100% 55%,#b7cdf43b,transparent),var(--bg)}
+header,section,footer,.row,.tools,.files,.group,.line,.actions,button,.head,.tip{display:flex;align-items:center}
+header,.head,footer,.row{justify-content:space-between}
+header{padding:19px 24px 16px}
+h1{font-weight:650;letter-spacing:.01em;font-size:18px;margin:0}
+h2{font-weight:600;font-size:13px;margin:0}
+section{flex:1;min-height:0;overflow:auto;align-items:stretch;flex-direction:column;gap:14px;padding:0 24px 18px}
+.group{gap:11px}.tools{gap:4px}.actions{gap:8px}
+.logo{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;box-shadow:0 3px 8px #0d635c20}
+.logo svg{height:35px;width:35px}
+svg{display:block;width:17px;height:17px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.7;flex:none}
+.logo>svg{stroke:none;fill:initial}
+.sub,.tip{color:var(--sub);font-size:12px}.local{display:flex;gap:5px;color:var(--brand);font-size:12px;align-items:center}.local svg{height:15px}
+.panel{box-shadow:var(--shadow),0 7px 18px color-mix(in srgb,var(--brand) 3%,transparent);border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.sources{flex:1 0 184px;display:flex;flex-direction:column;min-height:178px}
+.head{padding:10px 16px 9px 16px;gap:10px}
+#amount{font-weight:500;color:var(--brand);font-size:12px;background:var(--mint);border-radius:6px;padding:1px 7px;margin-left:6px}
+button,select,input{font:inherit;color:inherit;outline:none}
+button{cursor:pointer;border-radius:8px;padding:6px 10px;border:1px solid transparent;background:none;justify-content:center;gap:6px;white-space:nowrap}
+button:disabled,select:disabled,input:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:2px solid var(--ol);outline-offset:2px}
+button:hover:not(:disabled){background:var(--mint);color:var(--brand)}
+button.soft{background:var(--pale);color:var(--brand);border-color:var(--line);font-weight:550}
+button.small{padding:4px 8px;font-size:12px}
+button.muted{color:var(--sub)}
+button.primary{font-weight:600;color:var(--on-cta);background:linear-gradient(180deg,var(--cta),var(--cta-dark));border:1px solid var(--cta-dark);box-shadow:0 2px 4px #09342a18;min-width:114px;padding:9px 14px}
+button.primary:hover:not(:disabled){background:var(--cta-dark);color:var(--on-cta);box-shadow:0 3px 8px color-mix(in srgb,var(--cta-dark) 20%,transparent)}
+button.primary:disabled{background:var(--mint);border-color:var(--line);color:var(--sub);opacity:1;box-shadow:none}
+button.stop{color:var(--bad);border-color:currentColor}
+#empty{flex:1;margin:0 16px 14px;border:1px dashed var(--ol);border-radius:11px;background:var(--pale);color:var(--brand);gap:5px;flex-direction:column;min-height:122px;white-space:normal}
+#empty strong{font-size:14px;font-weight:600}
+#empty>svg{height:53px;width:90px;stroke-width:1.45;color:var(--brand)}
+#empty:hover:enabled,.drag #empty{background:var(--mint);border-color:var(--brand)}
+.drag #empty{border-style:solid;outline:2px solid var(--ol);outline-offset:-2px}
+#empty small{font-size:12px;color:var(--sub)}
+#list{flex:1;min-height:120px;height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;border-top:1px solid var(--line);padding:0 10px;border-radius:0 0 13px 13px}
+.line{padding:9px 4px;gap:11px}
+.line+.line{border-top:1px solid var(--line)}
+.line:hover{background:var(--pale)}
+.line .tools{gap:2px}
+.line button{padding:4px;color:var(--sub)}
+.line button:last-child:hover{color:var(--bad)}
+.icon{position:relative;width:35px;height:39px;flex:none;color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:10px;padding-top:6px;letter-spacing:.02em}
+.icon:before,.icon:after{content:"";position:absolute;background:currentColor;opacity:.13;inset:1px 3px;border-radius:5px;clip-path:polygon(0 0,70% 0,100% 24%,100% 100%,0 100%)}
+.icon:after{height:9px;width:9px;left:auto;border-radius:0 3px;opacity:.33;clip-path:polygon(0 0,100% 100%,0 100%)}
+.icon.pdf{color:#a7342d}.icon.text{color:#3165bb}.icon.slides{color:#994414}.icon.image{color:#654998}
+.label,.label span,.label b,.path,#msg{min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.label{flex:1}.label b{font-weight:550}.label span{margin-top:1px;direction:rtl;text-align:left;unicode-bidi:plaintext}
+.settings{flex:none;padding:0 16px}
+.row{padding:13px 0;gap:10px}
+.row+.row{border-top:1px solid var(--line)}
+.row>h2{flex:none;width:62px}
+.row>div:not(.tools){flex:1;min-width:0}
+#formats{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:6px;max-width:calc(var(--count) * 106px);margin-right:auto}
+#formats button{font-weight:550;border:1px solid var(--line);padding:6px 2px;gap:5px;min-width:0}
+#formats button[aria-pressed=true]{background:var(--mint);border-color:var(--ol);color:var(--brand)}
+#formats button:hover:enabled,button.soft:hover:enabled,select:hover:enabled,input:hover:enabled{border-color:var(--ol)}
+#formats button svg{width:14px;height:14px;stroke-width:2.3}
+#fields{justify-content:flex-start;flex-wrap:wrap;gap:12px}
+select,input:not([type=checkbox]){background:var(--paper);border:1px solid var(--line);padding:5px 9px;border-radius:7px;min-height:32px;min-width:0}
+input[type=checkbox]{accent-color:var(--brand);height:16px;width:16px;margin:0}
+label{display:flex;gap:8px;align-items:center}
+#fields label:first-child{gap:10px}
+#fields label:first-child span{width:62px}
+#fields label:last-child{flex:1;min-width:155px}
+#range{width:100%;flex:1}
+#range::placeholder{color:var(--sub);opacity:1}
+#dest{display:flex;gap:9px;align-items:center;flex:1;min-width:0;color:var(--sub)}
+.path{direction:rtl;text-align:left}
+.tip{gap:6px;align-items:flex-start;line-height:1.6;margin:0 2px;overflow-wrap:anywhere}
+.tip svg{height:15px;margin-top:2px}
+.warn{color:var(--bad)!important}
+footer{background:var(--paper);padding:14px 24px;position:sticky;bottom:0;border-top:1px solid var(--line);gap:12px}
+.feedback{flex:1;min-width:0;color:var(--sub);font-size:12px}
+#range,#folder[title]:not([title=""]),.label :is(b,.sub),#msg.warn{user-select:text}
+#msg{white-space:normal;overflow-wrap:anywhere;max-height:76px;overflow-y:auto}
+progress{width:100%;height:5px;display:block;appearance:none;margin-top:6px}
+progress::-webkit-progress-bar{border-radius:10px;background:var(--line)}
+progress::-webkit-progress-value{border-radius:10px;background:linear-gradient(90deg,var(--brand),var(--ol))}
+footer:has(#open:not([hidden])) .feedback{color:var(--brand)}
+.drag .sources:has(#list:not([hidden])){outline:2px solid var(--ol);outline-offset:-2px;background:var(--mint)}
+[hidden]{display:none!important}
+@media(max-width:545px){header,footer{padding:13px 14px}section{padding:0 14px 14px;gap:10px}.row>h2{width:auto}.row{gap:7px}#formats{gap:4px}#formats button{padding:5px 1px;font-size:12px}#formats button svg{display:none}#fields label:first-child{gap:7px}#fields label:first-child span{width:52px}.settings{padding:0 12px}.local{display:none}.line{gap:6px}.line button{padding:3px}.actions{gap:2px}button.primary{min-width:92px;padding:8px}.head{padding:9px 12px}#empty{margin:0 12px 12px}}
+@media(max-height:590px){footer{position:relative}.row{padding:10px 0}header{padding-top:12px;padding-bottom:12px}section{gap:10px;padding-bottom:12px}}
+@media(max-width:398px){.settings .row:first-child{align-items:stretch;flex-direction:column}#formats{width:100%;margin:0}#fields{gap:8px}#fields label:last-child{min-width:119px}}
+@media(max-width:545px){#open svg{display:none}}
+/* Transitions only. No ticking timeline or per-file/progress animation. */
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ button,select,input{transition:color .1s,background-color .12s,border-color .12s}
+ #empty g,button:not(#empty)>svg{transition:transform .18s cubic-bezier(.2,.8,.3,1)}
+ :is(#empty:enabled:hover,#empty:focus-visible,.drag #empty) .back{transform:translate(-3px,1px)}
+ :is(#empty:enabled:hover,#empty:focus-visible,.drag #empty) .front{transform:translate(3px,1px)}
+ :is(#empty:enabled:hover,#empty:focus-visible,.drag #empty) .sheet{transform:translateY(-2px)}
+ #start:enabled:hover:not(:active) svg{transform:translateX(2px)}
+ button:not(#empty):enabled:active>svg{transform:scale(.88)}
+ #fields,#mergeRow,#open{transition:opacity .16s ease-out}
+ @starting-style{
+  #fields,#mergeRow,#open{opacity:0}
+  #formats button[aria-pressed=true]:enabled svg{transform:scale(.65)}
+ }
+ :root[data-rest] *{transition:none!important}
+}
+@media(forced-colors:active){
+ #formats button[aria-pressed=true],.drag #empty{outline:2px solid Highlight;outline-offset:-2px}
+ #empty g{stroke:ButtonText;fill:Canvas}
+ progress{appearance:auto}
+}
+</style>
+</head>
+<body spellcheck="false">
+<svg width="0" height="0" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v2M3 19l2-9h17l-2 9a1 1 0 0 1-1 1H4z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3v6c0 5-4 9-9 11-5-2-9-6-9-11V5c3 0 6-1 9-3zM8.5 12l2.5 2.5L16 9"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+<symbol id="i-remove" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+</defs></svg>
+<header><div class="group"><div class="logo"><!--ART--></div><h1>格式转换</h1></div><span class="local"><svg><use href="#i-shield"/></svg>本地处理</span></header>
+<section>
+<div class="panel sources">
+<div class="head"><h2>待转换文件<span id="amount">0</span></h2><div class="tools"><button class="small muted" id="clear" hidden>清空列表</button><button id="add" class="small soft"><svg><use href="#i-add"/></svg>添加文件</button></div></div>
+<button id="empty">
+ <svg aria-hidden="true" viewBox="0 0 90 53">
+  <g class="back"><g transform="rotate(-14 33 42)"><rect x="17" y="12" width="28" height="34" rx="4" fill="var(--shade)" stroke="none"/><path opacity=".48" d="M23 22h12m-12 5h8m-8 5h10"/></g></g>
+  <g class="front"><g transform="rotate(14 57 42)"><rect x="45" y="12" width="28" height="34" rx="4" fill="var(--shade)" stroke="none"/><path opacity=".47" d="m52 35 8-8 7 7"/><circle cx="64" cy="21" r="2.4" fill="currentColor" stroke="none" opacity=".51"/></g></g>
+  <g class="sheet">
+   <path d="M34 5h18l9 9v28a4 4 0 0 1-4 4H33a4 4 0 0 1-4-4V10a5 5 0 0 1 5-5Z" fill="var(--paper)"/>
+   <path d="M52 5v6a3 3 0 0 0 3 3h6" fill="var(--shade)"/>
+   <path stroke-width="1.9" d="M38 23h14l-4-4m4 12H38l4 4"/>
+  </g>
+ </svg>
+ <strong>拖入文件，或点击选择</strong><small>PDF、图片、Word、Excel、PowerPoint 等</small>
+</button>
+<div id="list" hidden></div>
+</div>
+<div class="panel settings">
+<div class="row"><h2>输出格式</h2><div id="formats" role="group" aria-label="输出格式"></div></div>
+<div class="row" id="fields" hidden><label><span>清晰度</span><select id="dpi"><option value="96">96 DPI</option><option selected value="150">150 DPI</option><option value="200">200 DPI</option><option value="300">300 DPI</option></select></label><label>页码<input id="range" maxlength="150" placeholder="全部，如 1,3-5"></label></div>
+<div class="row" id="mergeRow" hidden><label><input type="checkbox" id="merge" checked>按列表顺序合并成一个 PDF</label></div>
+<div class="row"><h2>保存位置</h2><div id="dest"><svg><use href="#i-folder"/></svg><span class="path" id="folder">首个文件所在目录</span></div><div class="tools"><button class="small muted" id="reset" hidden>重置</button><button id="destBtn" class="small soft">更改</button></div></div>
+</div>
+<div class="tip"><svg><use href="#i-info"/></svg><span id="hint"></span></div>
+</section>
+<footer>
+<div class="feedback" role="status" aria-live="polite"><span id="msg">原文件保持不变，同名文件自动编号。</span><progress id="progress" max="1" value="0" hidden></progress></div>
+<div class="actions"><button class="soft" id="open" hidden><svg aria-hidden="true"><use href="#i-folder"/></svg>打开目录</button><button class="stop" id="cancel" hidden>取消转换</button><button class="primary" id="start" disabled>开始转换<svg><use href="#i-arrow"/></svg></button></div>
+</footer>
+<script>
+'use strict';
+const syncVisibility=()=>document.documentElement.toggleAttribute('data-rest',document.hidden);
+document.addEventListener('visibilitychange',syncVisibility);syncVisibility();
+const $=id=>document.getElementById(id), host=window.chrome?.webview,send=(op,data={})=>host?.postMessage({op,...data});
+const icon=name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+let data={files:[],auto:true},busy=false,format='',formats=[],blocked=false;
+function text(id,value){$(id).textContent=value}
+function status(s,err=false){text('msg',s);$('msg').classList.toggle('warn',err)}
+function idle(){status('原文件保持不变，同名文件自动编号。');$('open').hidden=true}
+function lock(on){
+ busy=on;document.querySelectorAll('section button,section input,section select').forEach(b=>{if(on){b.dataset.was=b.disabled?'1':'0';b.disabled=true}else b.disabled=b.dataset.was==='1'});
+ $('cancel').hidden=!on;$('cancel').disabled=false;$('progress').hidden=!on;$('progress').value=0;$('start').hidden=on;
+}
+function options(){
+ const f=data.files,all=k=>f.length&&f.every(a=>a.kind===k);
+ const ext=a=>a.ext==='jpeg'?'jpg':a.ext;
+ const desk=f.some(a=>!['image','pdf'].includes(a.kind));
+ formats=f.some(a=>a.kind==='pdf')?['png','jpg']:['pdf','png','jpg'];
+ if(data.office&&all('text'))formats.push('docx','odt');
+ if(data.office&&all('sheet'))formats.push('xlsx','ods');
+ if(data.office&&all('slides'))formats.push('pptx','odp');
+ formats=formats.filter(fmt=>!f.length||f.some(a=>ext(a)!==fmt));
+ if(!formats.includes(format))format=formats[0];
+ $('formats').style.setProperty('--count',formats.length);
+ $('formats').replaceChildren(...formats.map(fmt=>{
+   const b=document.createElement('button');b.disabled=!f.length;b.setAttribute('aria-pressed',fmt===format);
+   if(fmt===format&&f.length)b.innerHTML=icon('tick');
+   b.append(fmt.toUpperCase());b.onclick=()=>{
+    const focused=document.activeElement===b;
+    format=fmt;idle();options();
+    if(focused)$('formats').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+   };return b;
+ }));
+ $('mergeRow').hidden=!(all('image')&&f.length>1&&format==='pdf');
+ const render=['png','jpg'].includes(format)&&f.some(a=>a.kind!=='image');
+ $('fields').hidden=!render;
+ const ms=desk&&!data.office&&f.every(a=>['image','pdf'].includes(a.kind)||data.mso?.includes(a.ext));
+ blocked=desk&&!data.office&&!ms;
+ $('start').disabled=blocked||!f.length||busy;
+ const note=[];
+ if(!f.length) note.push(data.office?'可用本机 LibreOffice 转换办公文档。':data.mso?.length?'可用本机 Microsoft Office 导出 PDF 和图片。':'PDF 和图片可直接转换。办公文档需要本机 Office 或 LibreOffice。');
+ else if(blocked)note.push('没有匹配的转换组件。请在原应用另存为 PDF，或使用安装在标准目录的 LibreOffice。');
+ else {
+  if(ms)note.push('将调用本机 Microsoft Office 只读导出。仅限可信的无宏、无外链文档。');
+  else if(desk)note.push('通过本机 LibreOffice 转换，字体和分页可能变化。仅转换可信文档。');
+  if(render)note.push('每页导出一张图。含交互表单的 PDF 请先另存扁平化副本。');
+  if(all('image')&&format==='pdf')note.push('每图一页，等比适配 A4，自动调整方向。');
+  if(format==='jpg'&&!render)note.push('JPG 不支持透明背景，将使用白底。');
+  if(f.some(a=>ext(a)===format))note.push('已是目标格式的文件将跳过。');
+  if(!note.length)note.push('按原始像素导出，保留图片方向。');
+ }
+ $('hint').parentElement.classList.toggle('warn',blocked);text('hint',note.join(' '));
+}
+function refresh(v){
+ const old=data.files.map(a=>a.path).join('|');
+ data=v;
+ if(old!==v.files.map(a=>a.path).join('|'))$('range').value='';
+ const f=v.files,n=f.length;
+ text('amount',n);$('empty').hidden=n>0;$('clear').hidden=!n;$('list').hidden=!n;
+ $('list').replaceChildren(...f.map((a,index)=>{
+   const el=document.createElement('div');el.className='line';
+   el.innerHTML='<div class="icon"></div><div class="label"><b></b><span class="sub"></span></div><div class="tools"></div>';
+   const i=el.children[0];i.classList.add(a.kind);i.textContent=a.ext.toUpperCase();
+   el.querySelector('b').textContent=a.name;el.title=a.path;
+   el.querySelector('span').textContent=a.path.slice(0,-a.name.length);
+   for(const [op,title,off]of [['up','上移',index===0],['down','下移',index===n-1],['remove','移除',false]]){
+     if(n===1&&op!=='remove')continue;
+     const b=document.createElement('button');b.disabled=off;b.title=title;b.setAttribute('aria-label',title+' '+a.name);
+     b.innerHTML=icon(op);b.onclick=()=>send(op,{index});el.lastChild.append(b)
+   }return el
+ }));
+ $('folder').textContent=v.destination||'首个文件所在目录';$('folder').title=v.destination||'';$('reset').hidden=v.auto;
+ idle();options()
+}
+function receive(v){
+ switch(v.type){
+ case 'state':refresh(v);break;
+ case 'progress':status(v.text);$('progress').value=v.progress;break;
+ case 'finish':case 'error':if(busy)lock(false);options();status(v.text,!v.ok);$('open').hidden=!(v.written>0);break;
+ case 'closing':status('正在安全停止，窗口将自动关闭…');$('cancel').disabled=true;break;
+ }
+}
+for(const [id,op]of [['add','add'],['empty','add'],['clear','clear'],['destBtn','dest'],['reset','reset'],['open','open']])$(id).onclick=()=>send(op);
+$('start').onclick=()=>{if(busy||blocked||!data.files.length)return;idle();lock(true);status('正在准备文件…');send('start',{format,dpi:+$('dpi').value,range:$('fields').hidden?'':$('range').value.trim(),merge:!$('mergeRow').hidden&&$('merge').checked})};
+$('cancel').onclick=()=>{send('cancel');$('cancel').disabled=true;status('正在取消转换…')};
+for(const ev of ['dragover','drop'])document.addEventListener(ev,e=>{
+ e.preventDefault();if(busy)return;
+ document.body.classList.toggle('drag',ev==='dragover');
+ if(ev==='drop'){
+   const items=Array.from(e.dataTransfer.files);
+   if(!items.length||!host?.postMessageWithAdditionalObjects){status('请点击“添加文件”后选择文件。',true);return}
+   try{host.postMessageWithAdditionalObjects({op:'drop'},items)}catch{status('请使用“添加文件”选择文件。',true)}
+ }
+});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.isComposing||e.keyCode===229||e.altKey||e.metaKey||e.shiftKey)return;
+ const op=e.ctrlKey?(e.key.toLowerCase()==='o'?'add':''):e.key==='Escape'?'close':'';
+ if(!op)return;
+ e.preventDefault();if(!busy&&!e.repeat)send(op);
+});
+host?.addEventListener('message',e=>receive(e.data));options();send('ready');
+</script>
+</body>
+</html>

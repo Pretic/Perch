@@ -1,0 +1,14 @@
+[package]
+authors.workspace = true
+publish = false
+name = "perch-capture"
+description = "Portable screenshot stitching, bounded pixel transfer and PNG/DIB encoding"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow = "1"
+crc32fast = "1"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }

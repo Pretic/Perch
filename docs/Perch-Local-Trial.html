@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<title>Perch 本地版 · 离线试用</title>
+<style>
+:root{--green:#126e60;--dark:#105648;--light:#e2f4ec;--sub:#53686a;--ink:#263b40;--surface:#fff;--field:#c9dcd8;--faint:#f6f9f8;--accent:#248675;--border:#dbe7e4;--danger:#ab3837;--heading:#1e353a;--lift:0 3px 10px #1942380a,0 1px 3px #164c4306}
+*{box-sizing:border-box} [hidden]{display:none!important}
+html{background:var(--faint);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);scrollbar-gutter:stable}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 65% 390px at 20% -80px,#d7f1e7,transparent),linear-gradient(#f1f8f5,transparent 560px)}
+button,textarea,select,input{font:inherit;color:inherit}button{border:0;border-radius:.6rem;cursor:pointer;background:transparent;padding:.38rem .7rem;line-height:1.5;user-select:none}
+button:enabled:hover{background:var(--light);color:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1,h2,h3,strong{color:var(--heading);font-weight:650}
+h1{font-size:clamp(1.55rem,3vw,2rem);line-height:1.35;letter-spacing:-.025em}
+h2{font-size:1.09rem}
+h3{font-size:1rem}
+p,small{color:var(--sub)}
+small{font-size:.88rem}
+.row,.btn,.bare{display:flex;align-items:center;gap:.58rem}
+.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.between{justify-content:space-between}
+.btn,.bare{display:inline-flex;justify-content:center;white-space:nowrap;font-size:.93rem}
+.btn{background:var(--surface);border:1px solid var(--field);box-shadow:0 2px 3px #14373305;padding:.5rem .94rem;font-weight:550}
+.btn:enabled:hover{border-color:#a4cdc2}
+.primary{color:white;background:var(--green);border-color:var(--green)}
+.primary:enabled:hover{color:white;background:var(--dark)}
+.bare{color:var(--green)}
+dialog{padding:0;max-width:95vw;max-height:90vh;color:var(--ink);border:1px solid var(--border);border-radius:1rem;box-shadow:0 18px 85px #12342f29}
+dialog::backdrop{background:#223b4054}
+#trial{width:min(1168px,94%);margin:auto;padding:1.6rem 0 2rem}
+#trial svg.lineIcon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.trialBrand{font-size:1.5rem;font-weight:720;letter-spacing:-.04em;line-height:1.5}
+.trialBrand svg{width:40px;height:40px;filter:drop-shadow(0 4px 6px #01605820)}
+#trialVariant{font-size:.85rem;font-weight:550;color:var(--green);background:#ffffff90;border:1px solid #c1dfd6;padding:.17rem .68rem;border-radius:1.3rem;letter-spacing:0}
+.trialStatus{font-size:.89rem;color:var(--sub)}
+.trialStatus i{width:8px;height:8px;background:#329877;box-shadow:0 0 0 4px #d9efe6;border-radius:50%;margin-right:.2rem}
+.trialHeader{margin-bottom:1.3rem}
+
+
+.trialSurface{background:var(--surface);border:1px solid var(--border);border-radius:1.03rem;box-shadow:var(--lift);overflow:hidden}
+.trialSearch{position:relative;isolation:isolate;padding:1.5rem 1.6rem 1.14rem;background:linear-gradient(116deg,#fbfefc,#ecf9f4 78%,#faf8e9)}
+.trialScene{position:absolute;top:0;right:0;width:min(60%,660px);height:150px;z-index:-1;opacity:.8;mask-image:linear-gradient(to right,transparent,black 40%);pointer-events:none}
+.trialSearch .tagline{margin:.46rem 0 1.15rem;font-size:.94rem;max-width:74%}
+.trialEntry{display:flex;align-items:center;gap:.8rem;box-shadow:0 3px 12px #24664d09;border:1px solid #c1d9d3;border-radius:.88rem;background:#fff;padding:.45rem .52rem .45rem 1rem}
+.trialEntry:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #18806c19}
+.trialEntry>.lineIcon{color:var(--green);font-size:1.32rem}
+#trialQ{background:none;flex:1;min-width:0;border:0;font-size:1.12rem;outline:none;padding:.4rem 0}
+#trialQ::-webkit-search-cancel-button{display:none}
+#trialSearch{min-height:2.7rem;font-size:1rem;padding-inline:1.55rem}
+#trialClear{padding:.38rem;color:var(--sub)}
+.trialPresets{margin-top:.83rem;font-size:.9rem;gap:.38rem}
+.trialPresets button{border-radius:1.5rem;color:var(--green);font-weight:550;padding:.25rem .74rem}
+.trialPresets button[aria-pressed=true]{background:#dbeee6;box-shadow:inset 0 0 0 1px #cde7dc;color:var(--dark)}
+.trialPresets small{margin-right:.22rem}
+.trialSources{margin:.94rem .08rem;gap:.8rem}
+#trialFilesInfo{font-size:.92rem}
+#trialFilesInfo strong{margin-right:.68rem}
+.trialMain{display:grid;align-items:start;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.08rem}
+.trialTop{border-bottom:1px solid var(--border);padding:.84rem 1.15rem;min-height:3.82rem;gap:.5rem}
+.trialTop h2{display:flex;gap:.56rem;align-items:center}
+.trialTop h2 svg{color:var(--green)}
+#trialCount{color:var(--green);background:var(--light);padding:.12rem .56rem;border-radius:.53rem;white-space:nowrap}
+#trialHits{max-height:540px;overflow:auto;scrollbar-width:thin;scrollbar-color:#d1e2dd transparent;padding:.5rem;display:grid;gap:.26rem}
+.trialHit,.trialComp{padding:.91rem 1rem;border-radius:.7rem;border:1px solid transparent;min-width:0;overflow-wrap:anywhere}
+.trialHit+.trialHit{border-top-color:var(--border)}
+.trialHit[data-current]{border-color:#b3dccc!important;background:linear-gradient(105deg,#e8f8f0,#f4fbf8)}
+.trialHit h3{display:flex;gap:.55rem;align-items:baseline;flex-wrap:wrap;line-height:1.5}
+.trialHit h3 small{white-space:nowrap;font-weight:500}
+.trialHit p,.trialComp p{font-size:1.02rem;color:var(--ink);white-space:pre-wrap;line-height:1.88;margin:.36rem 0}
+.trialHit mark{background:#fff0c9;color:#694c0b;border-radius:.25rem}
+.trialHit .row{gap:.32rem .55rem}
+.trialHit button{font-size:.89rem;padding:.24rem .52rem}
+.trialHit button[aria-pressed=true]{color:var(--dark);font-weight:650;background:#d5ece2}
+.trialHit .exact{color:var(--green)}
+#trialCompare{padding:.45rem 1.12rem .95rem}
+.trialComp{padding:1.05rem .16rem .95rem}
+.trialComp+.trialComp{border-top:1px solid var(--border);border-radius:0}
+.trialComp h3{display:flex;align-items:center;gap:.59rem}
+.trialComp h3 .badge{border-radius:.47rem;background:var(--light);color:var(--dark);font-weight:600;width:1.78rem;height:1.78rem;display:inline-grid;place-items:center;flex:none;font-size:.9rem}
+.trialComp:nth-child(2) .badge{background:#e6effa;color:#345d90}
+.trialComp small{display:block;margin:.3rem 0}
+.trialComp mark{background:#ffebbf;border-bottom:2px solid #dcad56;color:#5b441b;border-radius:.23rem}
+.trialComp:nth-child(2) mark{background:#cdece2;color:#164b3b;border-color:#71bca2}
+#trialHint{padding:.85rem 1rem;background:var(--faint);font-size:.89rem;border-radius:.75rem;line-height:1.75}
+#trialHint b{display:block;color:var(--dark);margin-bottom:.24rem}
+.trialEmpty{display:grid;place-items:center;min-height:8rem;padding:1rem .8rem;color:var(--sub);text-align:center;font-size:.93rem;background:var(--faint);border-radius:.8rem;margin:.84rem 0}
+#trialMore{width:100%;padding:.55rem 1rem}
+#trialFoot{margin:1.3rem 0 0;padding:0 .3rem;color:var(--sub);font-size:.9rem;line-height:1.8}
+#trialFoot summary{color:var(--green);cursor:pointer;width:fit-content}
+#trialFoot p{margin:.4rem 0}
+#trialAlert{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);max-width:90vw;padding:.68rem 1.06rem;border-radius:.66rem;background:#153d39;color:white;box-shadow:0 3px 15px #1025191c;z-index:50;font-size:.94rem}
+@media(max-width:800px){.trialMain{display:flex;flex-direction:column-reverse;gap:1rem}.trialMain>section{width:100%}#trialComparison .trialEmpty{min-height:3rem;margin:.5rem 0;padding:.45rem}.trialScene{width:60%;opacity:.4}.trialSearch .tagline{max-width:none}.trialSearch{padding:1rem}#trial{padding-top:1rem}.trialHeader{margin-bottom:1rem}#trialHits{max-height:none}}
+@media(max-width:490px){.trialStatus{display:none}.trialBrand{font-size:1.24rem}.trialBrand svg{width:33px;height:33px}.trialEntry{padding:.35rem .4rem .35rem .8rem;gap:.25rem}.trialEntry>.lineIcon{display:none}#trialQ{font-size:1rem}#trialSearch{padding-inline:.88rem;min-height:2.55rem}.trialPresets{margin-top:.6rem}.trialPresets button{padding:.2rem .41rem}.trialSearch .tagline{font-size:.88rem}.trialSearch h1{font-size:1.4rem}#trialFilesInfo{font-size:.86rem}#trialFilesInfo strong{display:block}.trialHit{padding:.7rem}.trialTop{padding:.62rem .85rem;min-height:3.38rem}.trialComp p,.trialHit p{font-size:.98rem}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .12s ease,border-color .12s ease,transform .12s}button:enabled:active{transform:scale(.98)}.trialComp{animation:trialIn .17s ease-out}@keyframes trialIn{from{opacity:0;translate:0 .25rem}}}
+</style></head>
+<body>
+<div id="trial">
+<div class="trialHeader row wrap between">
+ <div class="trialBrand row"><svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Perch">
+  <defs>
+    <linearGradient id="pr-tile" x1=".16" y1="0" x2=".83" y2="1">
+      <stop stop-color="#30c9b4"/><stop offset=".36" stop-color="#099792"/>
+      <stop offset=".71" stop-color="#087c7e"/><stop offset="1" stop-color="#065d65"/>
+    </linearGradient>
+    <radialGradient id="pr-air" cx=".07" cy="0" r=".94">
+      <stop stop-color="#9dfce2" stop-opacity=".45"/><stop offset=".8" stop-color="#13c4be" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pr-edge" x1=".25" y1="0" x2=".42" y2=".97">
+      <stop stop-color="#a6ffee" stop-opacity=".82"/><stop offset=".25" stop-color="#079c99" stop-opacity=".13"/><stop offset="1" stop-color="#075863" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="pr-plume" x1=".68" y1=".04" x2=".27" y2=".93">
+      <stop stop-color="#f3fffa"/><stop offset=".31" stop-color="#c1eee3"/>
+      <stop offset=".55" stop-color="#fff5e4"/><stop offset=".76" stop-color="#fff1df"/><stop offset="1" stop-color="#6ce2cd"/>
+    </linearGradient>
+    <radialGradient id="pr-bib" cx=".68" cy=".29" r=".74">
+      <stop stop-color="#fc5928"/><stop offset=".39" stop-color="#ff7440"/>
+      <stop offset=".73" stop-color="#ffa655"/><stop offset="1" stop-color="#ffcf89"/>
+    </radialGradient>
+    <linearGradient id="pr-feather" x1=".42" y1=".19" x2=".68" y2=".55">
+      <stop stop-color="#006c69"/><stop offset=".51" stop-color="#00847e"/><stop offset="1" stop-color="#50ceba"/>
+    </linearGradient>
+    <linearGradient id="pr-wing" x1=".14" y1=".84" x2=".85" y2=".03">
+      <stop stop-color="#04b5ad"/><stop offset=".47" stop-color="#27d2c0"/><stop offset="1" stop-color="#91e4c9"/>
+    </linearGradient>
+    <linearGradient id="pr-light" x1=".11" y1="0" x2=".72" y2=".77">
+      <stop stop-color="#f7fffa" stop-opacity=".46"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#b6ffdd" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="pr-gold" x1=".5" y1="0" x2=".57" y2=".92">
+      <stop stop-color="#fff4aa"/><stop offset=".46" stop-color="#ffce4c"/><stop offset=".54" stop-color="#ffad18"/><stop offset="1" stop-color="#f58b00"/>
+    </linearGradient>
+    <linearGradient id="pr-twig" x1="0" y1="0" x2=".02" y2="1">
+      <stop stop-color="#dbfff0"/><stop offset="1" stop-color="#7bd6ba"/>
+    </linearGradient>
+    <path id="pr-base" d="M70 4h116c43 0 66 23 66 66v116c0 43-23 66-66 66H70c-43 0-66-23-66-66V70C4 27 27 4 70 4Z"/>
+    <path id="pr-body" d="M41 212c-5-4 9-19 16-35 7-15 12-40 18-61 10-39 34-73.5 73-73.5 21 0 34 10 41 27L188 83c-6 8-1 14-1 28 0 36-34 68-77 65-19-1.5-25-4-38 9-9 9-26 31-31 27Z"/>
+    <path id="pr-fold" d="M60 167c5-16 10-35 15-51 10-23 40-34 69-23 5 12-8 24-28 32-24 10-45 15-56 42Z"/>
+  </defs>
+  <use href="#pr-base" fill="url(#pr-tile)"/>
+  <use href="#pr-base" fill="url(#pr-air)" stroke="url(#pr-edge)" stroke-width="1.15"/>
+  <g id="pr-robin" transform="translate(1 -7) scale(1.018)">
+  <use href="#pr-body" fill="#002e36" opacity=".11" transform="translate(1.5 3)"/>
+  <use href="#pr-body" fill="url(#pr-plume)"/>
+  <path d="M86 161C117 153 149 151 170 135Q186 122 186.5 104C185.6 96 182 90 188 83l1-13.5c-6-15-36-22-57 1-10 11-14 15-31 20C125 91 137 94 142 101L89 152Z" fill="url(#pr-bib)"/>
+  <path d="M75 116C87 94 117 85 144 94 151 112 126 145 84 165L53 184C62 162 69 135 75 116Z" fill="#12594e" opacity=".08"/>
+  <path d="M53 184c9-18 16-49 22-68l70-17c-3 19-29 47-54 62-13 7-29 15-38 23Z" fill="url(#pr-feather)"/>
+  <use href="#pr-fold" fill="url(#pr-wing)"/>
+  <use href="#pr-fold" fill="url(#pr-light)"/>
+  <path d="M65 157c15-23 38-24 63-38 11-6 16-12 17-20-1 12-13 20-30 27-18 7-39 13-50 31Z" fill="#ccffeb" opacity=".38"/>
+  <circle cx="165.5" cy="71" r="7.25" fill="#063b3d"/>
+  <circle cx="167.3" cy="68.1" r="2.18" fill="#fffce6"/>
+  <path d="M189 69.5c5 .5 12 2.3 16 4.1 1 .4 1.1 1.1 0 1.6l-17 8.3c-6 .1-7-2.6-4-7Z" fill="url(#pr-gold)"/>
+  </g>
+  <g transform="translate(5 -1)">
+  <path d="M84 199h97a7 7 0 0 1 0 14H84q4-7 0-14Z" fill="#fff" opacity=".91"/>
+  <path d="M82 199h99a7 7 0 0 1 0 14H82" stroke="url(#pr-twig)" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+  <path d="M86 206h86" stroke="#063b3d" stroke-opacity=".28" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M181 178H97a7 7 0 0 0 0 14h84q-4-7 0-14Z" fill="#fff" opacity=".96"/>
+  <path d="M183 178H97a7 7 0 0 0 0 14h86" stroke="url(#pr-twig)" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+  <path d="M105 185h73" stroke="#063b3d" stroke-opacity=".31" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M146 184h11.5v18l-5.75-3.5L146 202Z" fill="url(#pr-bib)"/>
+  </g>
+</svg>
+
+Perch <span id="trialVariant">本地版</span></div>
+ <div class="trialStatus row"><i></i>浏览器离线体验</div>
+
+</div>
+<main>
+<section class="trialSearch trialSurface" aria-label="检索资料">
+<svg class="trialScene" viewBox="0 0 620 150" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+<defs><linearGradient id="trialSun" x2="0" y2="1"><stop stop-color="#f6bc7d"/><stop offset="1" stop-color="#ffeaca"/></linearGradient><linearGradient id="trialHill"><stop stop-color="#e0f4ee"/><stop offset="1" stop-color="#b3dfd1"/></linearGradient><linearGradient id="trialFog" x2="0" y2="1"><stop stop-color="#eef9f4" stop-opacity="0"/><stop offset="1" stop-color="#eef9f4"/></linearGradient></defs>
+<circle cx="489" cy="61" r="50" fill="#fff7d3" opacity=".6"/><circle cx="489" cy="61" r="35" fill="url(#trialSun)"/>
+<path d="M0 74Q90 29 207 65T437 69Q543 57 620 18V150H0" fill="url(#trialHill)"/>
+<path d="M0 87Q109 51 270 81T620 43V150H0" fill="#8dc8ba"/>
+<path d="M0 114Q140 67 282 95T620 59V150H0" fill="#62aea0"/>
+<path d="M330 39q8 0 12 6q4-8 13-9m19-9q6-1 10 4q5-6 11-6m-80 30q5-1 8 4q3-5 8-5" fill="none" stroke="#548b7f" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M0 93Q140 51 275 88T620 49" stroke="white" opacity=".7" fill="none"/>
+<rect x="0" y="86" width="620" height="64" fill="url(#trialFog)"/>
+</svg>
+<h1>用一句话，找到原文</h1>
+<p class="tagline" id="trialGuide">看看两份文件里的归档期限，差在天数，还是计时方式？</p>
+<div class="trialEntry">
+ <svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5 5"/></svg>
+ <input type="search" id="trialQ" spellcheck="false" maxlength="120" autocomplete="off" placeholder="输入原句或关键词" aria-label="原句或关键词">
+ <button id="trialClear" class="bare" aria-label="清空输入"><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <button id="trialSearch" class="btn primary">查原文</button>
+</div>
+<div class="trialPresets row wrap" id="trialPresets"><small>试一试</small><button>归档期限</button><button>材料份数</button><button>电子发票</button><button>短通知</button></div>
+</section>
+<div class="trialSources row wrap between">
+ <p id="trialFilesInfo" aria-live="polite"></p>
+ <div class="row wrap"><input type="file" accept=".txt,.md" multiple id="trialRead" hidden><button id="trialLoad" class="btn"><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a1 1 0 0 1 1-1h6l2 2h8q1 0 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>选择本机文本</button><button id="trialRestore" class="bare" hidden>清除并恢复样例</button></div>
+</div>
+<div class="trialMain">
+ <section class="trialSurface">
+ <div class="trialTop row between wrap"><h2><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h5"/></svg>匹配段落</h2><small id="trialCount" role="status"></small></div>
+ <div id="trialHits" aria-label="匹配段落"></div>
+ <button id="trialMore" class="bare" hidden>查看更多</button>
+ </section>
+ <section class="trialSurface" id="trialComparison">
+ <div class="trialTop row between wrap"><h2><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v16H3zM14 4h7v16h-7zM6 8h1m10 0h1M6 12h1m10 0h1"/></svg>两段对照</h2><button id="trialRemove" class="bare">清空对照</button></div>
+ <div id="trialCompare"><div id="trialPair"></div><p id="trialHint"></p></div>
+ </section>
+</div>
+</main>
+<details id="trialFoot"><summary>体验范围与隐私说明</summary>
+ <p>本页在浏览器里按文字和相邻字符查找段落，最多选择两段逐字对照。高亮表示两段字面不同，请另行核对主体、时间、单位和生效版本。</p>
+ <p>默认使用虚构的资料和页码。可另选最多 6 份本地 UTF-8 文本或 Markdown，每份不超过 128 KiB，合计不超过 512 KiB。每行按最多 240 字分段，超长行会重叠取段。单份最多 6,000 段，合计不超过 12,000 段。仅当作文字显示，不执行文中的代码和链接。</p>
+ <p>页面没有联网、上传或持久化存储功能。请用匿名材料体验。更换资料会清除当前对照，请勿在共享设备上试用敏感文本。</p>
+ <p>浏览器试用不运行 Rust 引擎，不能载入 GGUF，不解析 Office 或 PDF。Windows 版的本地模型和索引性能请在实际软件中验证。</p>
+</details>
+<div id="trialAlert" role="status" hidden></div>
+</div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const set=(id,v)=>$(id).textContent=v, show=(id,on)=>$(id).hidden=!on;
+let trialToast;
+function toast(text){clearTimeout(trialToast);set('trialAlert',text);show('trialAlert',true);trialToast=setTimeout(()=>show('trialAlert',false),3100)}
+
+;(()=>{
+// Offline trial. All names, page numbers and contents below are fictional.
+const trialSamples=[
+ ['项目交付说明.pdf','第 12 页','北河二期验收资料应在联调完成后15个工作日内归档。','纸质材料一式2份，由资料员核对后移交。','项目归档时，纸质件按照验收清单顺序整理，电子件按相同编号分组。项目负责人抽查编号、名称和附件数量，档案管理员复核目录。归档范围包括方案、调试记录、签收表和最终交付凭证。旧版本保留修订标识，未经核对的扫描件放在待确认目录中，不与已签字的文件混放。','交接人员应核对移交记录和收件回执，双方确认后由档案管理员保存清单。如遇附件缺页、签章模糊或编号遗漏，先登记问题，再请提交部门重新确认。交付后新增的补充文件沿用原编号，注明修订日期和修改原因。每次修改都应保留对应的书面记录，并注明负责人和审核人。','项目范围如有调整，原有成果归档工作随阶段划分同步复核。对未完成的工作项，项目组须逐条说明原因和预计补交时间，并明确后续接收单位。'],
+ ['验收安排（讨论稿）.docx','第 46 段','北河二期验收资料应在联调完成后10个工作日内归档。','纸质材料一式3份，由资料员核对后移交。','本稿汇总本周联席会议对验收安排的建议。项目小组将分别整理功能核对、试运行标准和培训安排三类资料，分别向实施人员和用户代表征询意见。会议决定保留原有目录结构，同时补充现场负责人联系方式和交付材料版本说明。正式流程仍待项目办公室核对后确定。','各小组提交的记录包括会议签到、测试过程、软件变更和设备移交等。提交前应确认归档文件完整、文档可正常读取、图片没有裁切。涉及阶段变更的材料暂由原经办人保存，并在移交时写明变更原因与影响范围。交付说明和任务清单中有关时间要求的表述需在正式发布前核对。','资料汇总时采用分组编号，讨论意见与验收记录分开管理。文末附有时间节点确认表，具体安排由资料组征集意见后另行印发。'],
+ ['交接任务清单.xlsx','进度表 · 第 18 行','北河二期验收资料应在联调完成后15个自然日内归档。','纸质材料一式2份，由各组整理后统一签收。','清单供现场交接使用。需求组负责核对技术协议，交付组核对采购附件与实物，实施组汇总培训记录，审查人员确认项目名称和合同约定是否一致。文件交接由项目助理按目录顺序登记，并保留纸质版回执。临时记录发生变化时，应同步调整登记表，及时向接收单位说明。','移交资料涉及多个阶段时，每个阶段使用独立页签。进度表保留文档类别、形成时间、交付单位、接收部门、责任人和确认日期。表格最后一栏用于记录尚待处理的情况，未完成事项需要有负责人和计划时间。各阶段完成后由项目经理在总表中复核，并确认工程资料与归档材料一致。','现场交接当日核对项目资料清单中的重要附件，确认电子版本与已签收的纸质材料内容相符。存在缺页的文件应在问题栏注明，并由双方共同确认。'],
+ ['购书订单说明.txt','第 4 行','枫桥书店的电子发票可在订单完成后30天内申请。','开票前请核对购买方名称、商品详情和订单金额。申请时通过原订单进入发票服务，确认无误后提交。','若订单包含多件商品，发票按实际支付金额开具。部分商品发生退货时，请等待退款完成后重新核对，再提交申请。申请记录可以在订单详情中查看，开具后的发票由收件人自行下载保存。若发票需要修改，请先检查订单是否仍处于可调整状态。开票时间与发货时间分别记录，配送费用和折扣金额请以订单明细为准。','发票服务仅处理本店订单，其他渠道购买的商品请联系对应商家。因系统维护暂时无法查看详情时，请保留原始订单凭证。开票完成后请及时核对金额与税额，若存在差异，先暂停报销流程并联系客户服务。','如需合并多个订单，请逐一检查发票抬头和购买人信息，确认各笔订单已经完成。发票服务页面显示的处理进度会随申请状态更新。'],
+ ['客户服务记录.md','第 7 行','枫桥书店的电子发票可在订单完成后60天内申请。','客户提出订单合并与重新开票问题，服务人员提示先核对购买渠道。','咨询记录仅反映当时的答复。客户已保存下单凭证，准备在订单页面查看开票入口。若同一订单中的部分商品仍在等待发货，建议先与商家核对可开票金额。服务人员记录了各笔订单的实际支付金额及申请状态，等待财务确认后发送书面答复。','后续跟进包括确认开票信息是否准确，复核优惠券抵扣与退款金额，帮助客户查找历史申请。若已完成财务处理，需由开票方审核修改申请。客服人员已说明，订单咨询记录只能作为沟通参考，最终办理方式以商家核实的正式说明为准。','下次回访时请向客户确认是否已收到电子发票，并核对票面信息和商品详情。客户已收到的邮件应自行保存，避免因发件记录清理造成遗漏。'],
+ ['会议提醒.txt','第 1 行','周五下午三点在会议室核对交付清单。']
+];
+const trialQueries=['北河二期验收资料应在联调完成后15个工作日内归档。','纸质材料一式','枫桥书店的电子发票可在订单完成后30天内申请。','周五下午三点'];
+const trialEffective=s=>Array.from(s.replace(/\s/gu,'')).length;
+function passage(id,name,pos,loc,text,effective){
+ return {id,name,path:name,pos,loc,text,effective,offset:0,end:Array.from(text).length,snapshot:'trial'};
+}
+function examples(){
+ return trialSamples.flatMap(([name,loc,...lines],i)=>{
+  const effective=trialEffective(lines.join(''));
+  return lines.map((text,pos)=>passage(i+1,name,pos,pos?'样例段落 '+(pos+1):loc,text,effective))
+ })
+}
+function readPassages(raw,name,id){
+ if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(raw))throw Error('所选文件包含二进制内容，请选取 UTF-8 纯文本。');
+ const list=[],effective=trialEffective(raw);
+ if(!effective)throw Error('选中的文件没有可读文字。');
+ for(const [line,s] of raw.split(/\r\n?|\n/).entries()){
+  const chars=Array.from(s);
+  for(let i=0;i<chars.length;i+=120){
+   const text=chars.slice(i,i+240).join('');
+   if(text.trim()){
+    const loc='第 '+(line+1)+' 行'+(chars.length>240?' · 第 '+(i+1)+'–'+(i+Array.from(text).length)+' 字':'');
+    list.push(passage(id,name,list.length,loc,text,effective));
+   }
+   if(list.length>6000)throw Error('单个文件最多 6,000 段。请选取较小的文本。');
+   if(i+240>=chars.length)break
+  }
+ }
+ return list
+}
+async function readFiles(files){
+ if(!files.length||files.length>6||files.reduce((sum,f)=>sum+f.size,0)>524288)throw Error('请选择 1 至 6 个文件，合计不超过 512 KiB。');
+ if(files.some(f=>!/\.(?:txt|md)$/i.test(f.name)||f.size>131072))throw Error('仅支持 UTF-8 的 .txt 或 .md，每个文件最多 128 KiB。');
+ const data=[];
+ for(const [i,f] of files.entries()){
+  let raw;
+  try{raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())}catch(e){throw Error('读取失败，请选择 UTF-8 编码的纯文本或 Markdown。')}
+  data.push(...readPassages(raw,f.name,101+i));
+  if(data.length>12000)throw Error('合计超过 12,000 段，请减少文件数量。');
+ }
+ return data
+}
+function traceTokens(text){
+ return [...text.matchAll(/(?:[0-9０-９]{4}[-./年][0-9０-９]{1,2}[-./月][0-9０-９]{1,2}日?|[+\-−±]?[0-9０-９]+(?:[,，][0-9０-９]{3})*(?:[.．][0-9０-９]+)?\s*(?:个?工作日|个?自然日|个百分点|小时|分钟|个月|万元|亿元|千元|千瓦时|kWh|kV|MW|[元年月日天周时分秒台辆部套人份家次项个吨米%％‰])?|不得少于|不得高于|不得低于|不得超过|不超过|不低于|不少于|不大于|不宜|不得|无需|禁止|严禁|至少|至多|必须|应当|可以|不含|未完成|已完成)/gu)];
+}
+function traceChanges(a,b){
+ const left=traceTokens(a),right=traceTokens(b);
+ const norm=t=>t[0].normalize('NFKC').replace(/\s+/gu,'');
+ const same=new Set();
+ const changed=left.filter(t=>{
+  const i=right.findIndex((other,j)=>!same.has(j)&&norm(t)===norm(other));
+  if(i<0)return true;
+  same.add(i);return false
+ });
+ return [changed,right.filter((_,i)=>!same.has(i))];
+}
+
+function diff(a,b){
+ const A=Array.from(a),B=Array.from(b),T=A.map(()=>new Uint16Array(B.length+1));T.push(new Uint16Array(B.length+1));
+ for(let i=A.length-1;i>=0;i--)for(let j=B.length-1;j>=0;j--)T[i][j]=A[i]===B[j]?1+T[i+1][j+1]:Math.max(T[i+1][j],T[i][j+1]);
+ let i=0,j=0,v=[],w=[];
+ while(i<A.length||j<B.length){
+  if(i<A.length&&j<B.length&&A[i]===B[j]){v.push([A[i++],0]);w.push([B[j++],0])}
+  else if(j===B.length||(i<A.length&&T[i+1][j]>=T[i][j+1]))v.push([A[i++],1]);
+  else w.push([B[j++],1]);
+ }
+ return [v,w]
+}
+
+function exactOffset(s,q){
+ if(!q)return -1;
+ const num=/[0-9０-９]/;
+ let from=0;
+ while(from<s.length){
+  const offset=s.indexOf(q,from);if(offset<0)return -1;
+  const pre=s[offset-1]||'',after=s[offset+q.length]||'';
+  const left=num.test(q[0])&&(num.test(pre)||/[.．−+-]/.test(pre));
+  const right=num.test(q[q.length-1])&&(num.test(after)||/[.．%％]/.test(after));
+  if(!left&&!right)return offset;
+  from=offset+1
+ }
+ return -1
+}
+
+const containsPhrase=(s,q)=>exactOffset(s,q)>=0;
+function cleanText(s){return s.normalize('NFKC').toLowerCase().replace(/[\s，。；？！,;:!?“”]+/gu,'')}
+function bigrams(s){
+ const chars=Array.from(s),set=new Set();
+ for(let i=1;i<chars.length;i++)set.add(chars[i-1]+chars[i]);
+ return [...set]
+}
+function findRows(allRows,query){
+ if(!query)return allRows.map(x=>({x,label:'可查阅'}));
+ const q=cleanText(query),words=bigrams(q),wanted=new Set(words),weights=new Map();
+ const pooled=[];
+ for(const x of allRows){
+  const raw=containsPhrase(x.text,query);
+  if(!raw&&/^\d+(?:\.\d+)?$/u.test(q)&&!containsPhrase(x.text.toLowerCase().normalize('NFKC'),q))continue;
+  const stripped=cleanText(x.text),exact=q&&containsPhrase(stripped,q);
+  const matched=bigrams(stripped).filter(w=>wanted.has(w));
+  if(!raw&&!exact&&matched.length<2)continue;
+  for(const w of matched)weights.set(w,(weights.get(w)||0)+1);
+  pooled.push({x,raw,exact,matched});
+ }
+ const w=k=>1+Math.log((allRows.length+1)/((weights.get(k)||0)+1)),total=words.reduce((a,b)=>a+w(b),0)||1;
+ return pooled.map(({x,raw,exact,matched})=>{
+  const score=(raw?4:exact?2:0)+matched.reduce((a,b)=>a+w(b),0)/total;
+  return {x,label:raw?'原句匹配':exact?'格式相近':'相似片段',raw,score}
+ }).filter(x=>x.score>=.16).sort((a,b)=>b.score-a.score||a.x.id-b.x.id||a.x.pos-b.x.pos)
+}
+// Trial UI
+let trialDelay,corpus=examples(),hits=[],selection=[],which=-1,sample=true,limit=12,serial=0;
+const make=(tag,css='',text='')=>{const e=document.createElement(tag);e.className=css;e.textContent=text;return e};
+const query=$('trialQ'),grid=$('trialHits'),presets=[...$('trialPresets').querySelectorAll('button')];
+function drawFileInfo(){
+ const n=new Set(corpus.map(x=>x.id)).size;
+ $('trialFilesInfo').replaceChildren(make('strong','',n+' 份'+(sample?'虚构样例':'本机文本')),'可选择 .txt 或 .md，单份不超过 128 KiB');
+ set('trialGuide',sample?'看看两份文件里的归档期限，差在天数，还是计时方式？':'在选中的文件里查找段落，对照不同版本的数字、单位和措辞。');
+ show('trialRestore',!sample);show('trialPresets',sample)
+}
+function trialDiffText(p,d){
+ let s='',status=0;
+ const flush=()=>{if(s)p.append(status?make('mark','',s):s);s=''};
+ for(const [char,delta] of d){
+  if(delta!==status){flush();status=delta}
+  s+=char
+ }
+ flush()
+}
+function compare(){
+ const pair=$('trialPair'),hint=$('trialHint');
+ pair.replaceChildren();hint.replaceChildren();
+ $('trialRemove').disabled=!selection.length;
+ const delta=selection.length===2?diff(...selection.map(x=>x.text)):null;
+ for(let i=0;i<2;i++){
+  const d=selection[i];
+  if(!d){
+   pair.append(make('div','trialEmpty',i===0?'从匹配段落中选「加入对照」。':'再选一段，查看不同的字句。'));continue
+  }
+  const article=make('article','trialComp'),title=make('h3'),p=make('p');
+  title.append(make('span','badge',i?'乙':'甲'),make('bdi','grow',d.name));
+  const del=make('button','bare','移除');del.onclick=()=>{selection.splice(i,1);paint()};
+  title.append(del);if(delta)trialDiffText(p,delta[i]);else p.textContent=d.text;
+  article.append(title,make('small','',d.loc),p);pair.append(article)
+ }
+ if(!delta){hint.textContent='换一个关键词继续查，已选段落会保留。';return}
+ if(selection[0].text===selection[1].text){hint.textContent='两段文字相同。请核对各自出处和适用范围。';return}
+ const tokens=traceChanges(...selection.map(x=>x.text));
+ if(tokens[0].length&&tokens[1].length){
+  const names=tokens.map(row=>row.slice(0,3).map(t=>t[0].trim()).join('、'));
+  hint.append(make('b','',names[0]+'　↔　'+names[1]),'对照仅标出文字差异，请核对项目、版本和适用范围。');
+ }else hint.textContent='底色标出两段中不同的字句，请结合上下文判断。'
+}
+function toggle(x){
+ const at=selection.indexOf(x);
+ if(at>=0)selection.splice(at,1);else if(selection.length<2)selection.push(x);else selection[1]=x;
+ paint();
+ if(selection.length===2&&matchMedia('(max-width:800px)').matches)$('trialComparison').scrollIntoView({block:'start'})
+}
+function paint(){
+ const y=grid.scrollTop;grid.replaceChildren();
+ if(!hits.length)grid.append(make('div','trialEmpty','没有定位到相近内容，试试较短的关键词。'));
+ for(const {x,label,raw} of hits.slice(0,limit)){
+  const card=make('article','trialHit'),title=make('h3'),text=make('p'),btns=make('div','row wrap');
+  title.append(make('bdi','grow',x.name),make('small','',x.loc));
+  const pos=selection.indexOf(x);if(pos>=0)card.setAttribute('data-current','');
+  const q=query.value.trim(),i=raw?exactOffset(x.text,q):-1;
+  if(i<0||!q)text.textContent=x.text;else text.append(x.text.slice(0,i),make('mark','',q),x.text.slice(i+q.length));
+  const choose=make('button','bare',pos>=0?'移出对照':selection.length===2?'替换乙段':'加入对照');
+  choose.setAttribute('aria-pressed',String(pos>=0));choose.onclick=()=>toggle(x);
+  const another=make('button','bare','以此句查找');another.onclick=()=>window.openTrace(x.text);
+  btns.append(make('small','grow'+(raw?' exact':''),label),another,choose);
+  
+  card.append(title,text,btns);grid.append(card)
+ }
+ grid.scrollTop=y;
+ show('trialMore',limit<hits.length);set('trialCount',hits.length+' 段');
+ compare()
+}
+function run(index=-1,autoPair=false){
+ clearTimeout(trialDelay);which=index;
+ presets.forEach((e,i)=>e.setAttribute('aria-pressed',String(i===which)));
+ hits=findRows(corpus,query.value.trim());limit=12;grid.scrollTop=0;
+ if(autoPair)selection=hits.slice(0,2).map(t=>t.x);
+ show('trialClear',!!query.value);paint()
+}
+function loadSample(i=0){
+ ++serial;corpus=examples();sample=true;selection=[];
+ drawFileInfo();query.value=trialQueries[i];run(i,true)
+}
+window.openTrace=window.trialFind=text=>{
+ query.value=Array.from(String(text||'').trim()).slice(0,120).join('');
+ run()
+};
+window.trialRows=()=>hits.slice(0,limit).map(item=>item.x);
+function setupTrial(){
+ drawFileInfo();query.value=trialQueries[0];run(0,true);
+ presets.forEach((el,i)=>el.onclick=()=>{query.value=trialQueries[i];run(i,true)});
+ $('trialClear').onclick=()=>{query.value='';run();query.focus()};
+ $('trialSearch').onclick=()=>run();
+ query.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'){e.preventDefault();run()}};
+ function queue(){
+  clearTimeout(trialDelay);show('trialClear',!!query.value);
+  trialDelay=setTimeout(run,180)
+ }
+ query.oninput=e=>{clearTimeout(trialDelay);if(!e.isComposing)queue()};
+ query.oncompositionstart=()=>clearTimeout(trialDelay);query.oncompositionend=queue;
+ $('trialLoad').onclick=()=>$('trialRead').click();
+ $('trialRead').onchange=async e=>{
+  const files=Array.from(e.target.files||[]);e.target.value='';if(!files.length)return;
+  const id=++serial;
+  try{
+   const rows=await readFiles(files);if(id!==serial)return;
+   sample=false;corpus=rows;selection=[];query.value='';
+   drawFileInfo();run();query.focus();toast('已在本页载入 '+files.length+' 份文本。输入关键词，或从下方选两段对照。')
+  }catch(err){if(id===serial)toast(err.message)}
+ };
+ $('trialRestore').onclick=()=>loadSample();
+ $('trialRemove').onclick=()=>{selection=[];paint()};
+ $('trialMore').onclick=()=>{limit+=12;paint();grid.scrollTop=grid.scrollHeight}
+}
+document.addEventListener('DOMContentLoaded',setupTrial,{once:true});
+
+})();
+</script></body></html>
